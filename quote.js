@@ -212,10 +212,12 @@
     if (!form.elements.name.value.trim() || !form.elements.phone.value.trim()) return showErr(t('need'));
     var btn = form.querySelector('button[type=submit]'), label = btn.innerHTML;
     btn.disabled = true; btn.textContent = t('sending');
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(form)).toString()
+    snapshot().catch(function () { return null; }).then(function (blob) {
+      var fd = new FormData(form);
+      fd.delete('roof_image');
+      if (blob) fd.append('roof_image', blob, 'roof-' + Date.now() + '.jpg');
+      // Sent as multipart (no Content-Type header) so Netlify keeps the picture
+      return fetch('/', { method: 'POST', body: fd });
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       document.getElementById('q-form-wrap').hidden = true;
@@ -224,6 +226,62 @@
       .then(function () { btn.disabled = false; btn.innerHTML = label; });
   });
   function showErr(msg) { errEl.textContent = msg; errEl.hidden = false; }
+
+  /* ---------- Picture of the marked roof, sent with the request ----------
+     Draws the satellite photo around the outline onto a canvas, then the outline,
+     its corners and a caption with the area and location. */
+  var TILE = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/';
+  function snapshot() {
+    return new Promise(function (resolve, reject) {
+      if (!window.L || pts.length < 3) return reject();
+      var W = 1200, H = 900, CAP = 70, bounds = L.latLngBounds(pts), z = 19;
+      // Highest zoom at which the outline (plus a margin) fits in the picture
+      for (; z > 12; z--) {
+        var a = L.CRS.EPSG3857.latLngToPoint(bounds.getNorthWest(), z), b = L.CRS.EPSG3857.latLngToPoint(bounds.getSouthEast(), z);
+        if ((b.x - a.x) * 1.6 < W && (b.y - a.y) * 1.6 < H - CAP) break;
+      }
+      var c = L.CRS.EPSG3857.latLngToPoint(bounds.getCenter(), z);
+      var ox = c.x - W / 2, oy = c.y - (H - CAP) / 2;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var g = cv.getContext('2d');
+      g.fillStyle = '#0b1a25'; g.fillRect(0, 0, W, H);
+      var x0 = Math.floor(ox / 256), x1 = Math.floor((ox + W) / 256), y0 = Math.floor(oy / 256), y1 = Math.floor((oy + H - CAP) / 256);
+      var jobs = [];
+      for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) jobs.push(tile(g, x, y, z, ox, oy));
+      var timer = setTimeout(finish, 8000); // draw whatever has loaded if the photos are slow
+      Promise.all(jobs).then(finish);
+      var done = false;
+      function finish() {
+        if (done) return; done = true; clearTimeout(timer);
+        var px = pts.map(function (p) { var q = L.CRS.EPSG3857.latLngToPoint(p, z); return [q.x - ox, q.y - oy]; });
+        g.beginPath();
+        px.forEach(function (q, i) { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); });
+        g.closePath();
+        g.fillStyle = 'rgba(210,85,28,.28)'; g.fill();
+        g.lineWidth = 4; g.strokeStyle = '#F07A3E'; g.stroke();
+        px.forEach(function (q) { g.beginPath(); g.arc(q[0], q[1], 7, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#D2551C'; g.stroke(); });
+        var m2 = areaM2(pts), ctr = centre(pts);
+        g.fillStyle = '#010B13'; g.fillRect(0, H - CAP, W, CAP);
+        g.fillStyle = '#F07A3E'; g.fillRect(0, H - CAP, 8, CAP);
+        g.fillStyle = '#ffffff'; g.font = '600 26px Inter, Arial, sans-serif';
+        g.fillText('Marked area: ' + num(m2 * 10.7639) + ' sq ft (' + num(m2) + ' m²)', 28, H - CAP + 32);
+        g.fillStyle = '#9aa5ae'; g.font = '18px Inter, Arial, sans-serif';
+        g.fillText(ctr.lat.toFixed(6) + ', ' + ctr.lng.toFixed(6) + '   ·   Imagery © Esri, Maxar   ·   Lumo Energy', 28, H - CAP + 58);
+        try { cv.toBlob(function (bl) { bl ? resolve(bl) : reject(); }, 'image/jpeg', 0.85); } catch (err) { reject(err); }
+      }
+    });
+  }
+  function tile(g, x, y, z, ox, oy) {
+    return new Promise(function (res) {
+      var n = Math.pow(2, z);
+      if (y < 0 || y >= n) return res();
+      var im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.onload = function () { g.drawImage(im, x * 256 - ox, y * 256 - oy); res(); };
+      im.onerror = function () { res(); };
+      im.src = TILE + z + '/' + y + '/' + (((x % n) + n) % n);
+    });
+  }
 
   /* ---------- Opening and closing ---------- */
   function open(e) {
