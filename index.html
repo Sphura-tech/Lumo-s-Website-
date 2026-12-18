@@ -51,7 +51,8 @@
       <div class="hero-row">
         <p class="lead" data-i18n="hero.lead">We design, supply and install solar for homes, housing societies and industry across India, end to end, and stay with you long after the switch-on.</p>
         <div class="ctas">
-          <a class="btn btn-rust" href="#residential"><span data-i18n="hero.cta1">Solar for my home</span> <span class="arr">&rarr;</span></a>
+          <a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a>
+          <a class="btn btn-line" href="#residential" data-i18n="hero.cta1">Solar for my home</a>
           <a class="btn btn-line" href="#commercial" data-i18n="hero.cta2">Solar for my business</a>
         </div>
       </div>
@@ -123,7 +124,7 @@
           <p class="fine" data-i18n="sub.fine">Subsidy amounts are set by the government and can change. Figures shown are for general category states as published under PM Surya Ghar. Check the latest on pmsuryaghar.gov.in or ask us.</p>
         </div>
       </div>
-      <a class="btn btn-rust" href="#contact"><span data-i18n="res.cta">Book a free home survey</span> <span class="arr">&rarr;</span></a>
+      <div class="ctas"><a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a> <a class="btn btn-line" href="#contact" data-i18n="res.cta">Book a free home survey</a></div>
     </div>
   </section>
 
@@ -340,7 +341,7 @@
           <h2 style="margin-top:22px" data-i18n="cta.h2">Thinking about solar?</h2>
           <p data-i18n="cta.p">Our engineers will visit your home or site, check what's possible and give you a clear proposal, free.</p>
         </div>
-        <a class="btn btn-black" href="#contact"><span data-i18n="cta.btn">Book a survey</span> <span class="arr">&rarr;</span></a>
+        <div class="ctas"><a class="btn btn-black js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a> <a class="btn btn-line" href="#contact" data-i18n="cta.btn">Book a survey</a></div>
       </div>
     </div>
   </section>
@@ -404,6 +405,71 @@
   </div>
 </footer>
 
+<!-- FREE QUOTATION: map popup. Visitors find their home on the map, outline the roof,
+     and the details arrive by email through Netlify Forms (form name: "quotation"). -->
+<div class="quote" id="quote" role="dialog" aria-modal="true" aria-labelledby="q-title" hidden>
+  <div class="quote-box">
+    <button class="quote-x" type="button" aria-label="Close">&times;</button>
+    <div class="quote-map">
+      <form class="q-search" id="q-searchform" role="search">
+        <input id="q-find" type="search" autocomplete="off" data-i18n-ph="q.findph" placeholder="Search your area, society or landmark">
+        <button class="q-tool q-go" type="submit" data-i18n="q.find">Search</button>
+        <ul id="q-results" hidden></ul>
+      </form>
+      <div id="q-map" aria-label="Map"></div>
+      <div class="q-tools">
+        <button class="q-tool" id="q-here" type="button" data-i18n="q.here">Use my location</button>
+        <button class="q-tool" id="q-undo" type="button" data-i18n="q.undo">Undo last point</button>
+        <button class="q-tool" id="q-clear" type="button" data-i18n="q.clear">Start again</button>
+      </div>
+    </div>
+    <div class="quote-side">
+      <div class="q-form-wrap" id="q-form-wrap">
+        <span class="label" data-i18n="q.label">Free quotation</span>
+        <h3 id="q-title" data-i18n="q.h">Show us your roof.</h3>
+        <ol class="q-steps">
+          <li data-i18n="q.s1">Search for your area, or tap "Use my location".</li>
+          <li data-i18n="q.s2">Zoom in until you can see your building clearly.</li>
+          <li data-i18n="q.s3">Tap each corner of your roof or land. The shape closes by itself. Drag a corner to adjust it.</li>
+        </ol>
+        <div class="q-area" id="q-area"></div>
+        <form name="quotation" method="POST" data-netlify="true" netlify-honeypot="company-website" id="q-form" novalidate>
+          <input type="hidden" name="form-name" value="quotation">
+          <p hidden><label>Leave this empty <input name="company-website"></label></p>
+          <input type="hidden" name="latitude"><input type="hidden" name="longitude">
+          <input type="hidden" name="area_sq_m"><input type="hidden" name="area_sq_ft">
+          <input type="hidden" name="outline_points"><input type="hidden" name="google_maps_link">
+          <label><span data-i18n="q.addr">Address (filled in from the map, please check it)</span><input name="address" id="q-addr"></label>
+          <div class="row">
+            <label><span data-i18n="f.name">Your name</span><input name="name" required></label>
+            <label><span data-i18n="f.phone">Phone number</span><input name="phone" type="tel" required></label>
+          </div>
+          <div class="row">
+            <label><span data-i18n="f.email">Email</span><input name="email" type="email"></label>
+            <label><span data-i18n="q.bill">Monthly electricity bill (&#8377;)</span><input name="monthly_bill" inputmode="numeric"></label>
+          </div>
+          <label><span data-i18n="q.type">This is a</span>
+            <select name="property_type">
+              <option value="House or bungalow" data-i18n="q.t1">House or bungalow</option>
+              <option value="Housing society" data-i18n="q.t2">Housing society</option>
+              <option value="Business or factory" data-i18n="q.t3">Business or factory</option>
+              <option value="Something else" data-i18n="q.t4">Something else</option>
+            </select>
+          </label>
+          <p class="q-err" id="q-err" role="alert" hidden></p>
+          <button class="btn btn-rust" type="submit"><span data-i18n="q.send">Send for a free quotation</span> <span class="arr">&rarr;</span></button>
+        </form>
+      </div>
+      <div class="q-done" id="q-done" hidden>
+        <span class="label" data-i18n="q.label">Free quotation</span>
+        <h3 data-i18n="q.doneh">Thank you! We have your details.</h3>
+        <p data-i18n="q.donep">Our team will study your roof and call you within one working day with a free quotation.</p>
+        <button class="btn btn-line quote-close" type="button" data-i18n="q.close">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- EDIT: put your WhatsApp number after wa.me/ (country code + number, no + or spaces) -->
 <a class="whatsapp" href="https://wa.me/919867261632" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
@@ -411,5 +477,6 @@
 
 <script src="lang/mr.js"></script>
 <script src="site.js"></script>
+<script src="quote.js"></script>
 </body>
 </html>
