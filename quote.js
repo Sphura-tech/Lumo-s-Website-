@@ -31,7 +31,8 @@
     en: {
       none: 'No outline yet. Tap the corners of your roof on the map.',
       more: 'Keep going: tap at least {n} more corner(s).',
-      area: 'Marked area: <b>{ft} sq ft</b> <span>({m} m&sup2;)</span><br>Fits about <b>{p} solar panels</b> <span>(roughly {kw} kW)</span><br><small>A first estimate assuming half the area is usable. We confirm it on the site visit.</small>',
+      area: 'Marked area: <b>{ft} sq ft</b> <span>({m} m&sup2;)</span>',
+      fit: '<br>Fits about <b>{p} solar panels</b> <span>(roughly {kw} kW)</span><br><small>A first estimate assuming half the area is usable. We confirm it on the site visit.</small>',
       noOutline: 'Please mark your roof on the map first (at least 3 corners).',
       need: 'Please add your name and phone number.',
       fail: 'Sorry, that did not send. Please try again, or email us at lumoenergy.sales@gmail.com.',
@@ -44,7 +45,8 @@
     mr: {
       none: 'अजून आकार नाही. नकाशावर तुमच्या छताच्या कोपऱ्यांवर टॅप करा.',
       more: 'पुढे चला: अजून किमान {n} कोपरे टॅप करा.',
-      area: 'चिन्हांकित क्षेत्र: <b>{ft} चौ. फूट</b> <span>({m} चौ. मी.)</span><br>अंदाजे <b>{p} सोलर पॅनेल</b> बसू शकतात <span>(सुमारे {kw} kW)</span><br><small>अर्धे क्षेत्र वापरता येईल असे गृहीत धरून केलेला प्राथमिक अंदाज. साइट भेटीत आम्ही तो निश्चित करतो.</small>',
+      area: 'चिन्हांकित क्षेत्र: <b>{ft} चौ. फूट</b> <span>({m} चौ. मी.)</span>',
+      fit: '<br>अंदाजे <b>{p} सोलर पॅनेल</b> बसू शकतात <span>(सुमारे {kw} kW)</span><br><small>अर्धे क्षेत्र वापरता येईल असे गृहीत धरून केलेला प्राथमिक अंदाज. साइट भेटीत आम्ही तो निश्चित करतो.</small>',
       noOutline: 'कृपया आधी नकाशावर तुमचे छत चिन्हांकित करा (किमान 3 कोपरे).',
       need: 'कृपया तुमचे नाव आणि फोन नंबर लिहा.',
       fail: 'माफ करा, हे पाठवले गेले नाही. पुन्हा प्रयत्न करा, किंवा lumoenergy.sales@gmail.com वर ईमेल करा.',
@@ -149,7 +151,8 @@
     var m2 = areaM2(pts), c = centre(pts);
     areaEl.classList.add('ok');
     var np = panels(m2);
-    areaEl.innerHTML = t('area', { ft: num(m2 * 10.7639), m: num(m2), p: num(np), kw: kw(np) });
+    // The panel estimate appears only once the outline is complete and big enough for a panel
+    areaEl.innerHTML = t('area', { ft: num(m2 * 10.7639), m: num(m2) }) + (np >= 1 ? t('fit', { p: num(np), kw: kw(np) }) : '');
     f.estimated_panels.value = np;
     f.estimated_kw.value = kw(np);
     f.latitude.value = c.lat.toFixed(6);
