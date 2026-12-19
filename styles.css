@@ -557,3 +557,4 @@ body.quote-open{overflow:hidden}
   .q-tools{bottom:44px}
 }
 .q-done .btn-line{background:transparent}
+.q-area small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}

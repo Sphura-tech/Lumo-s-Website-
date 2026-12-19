@@ -11,6 +11,12 @@
 
   var LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/';
   var START = [19.0213, 72.8424]; // Dadar, Mumbai, until the visitor searches
+  /* Panel estimate. EDIT these to change the assumptions.
+     USABLE: share of the marked area that can hold panels (gaps, walkways, shade, tanks).
+     PANEL_M2: area of one panel (about 2.28 m x 1.13 m). PANEL_KW: power of one panel. */
+  var USABLE = 0.5, PANEL_M2 = 2.58, PANEL_KW = 0.55;
+  function panels(m2) { return Math.floor(m2 * USABLE / PANEL_M2); }
+  function kw(n) { return (Math.round(n * PANEL_KW * 10) / 10).toLocaleString('en-IN'); }
   var mapEl = document.getElementById('q-map');
   var areaEl = document.getElementById('q-area');
   var form = document.getElementById('q-form');
@@ -25,7 +31,7 @@
     en: {
       none: 'No outline yet. Tap the corners of your roof on the map.',
       more: 'Keep going: tap at least {n} more corner(s).',
-      area: 'Marked area: <b>{ft} sq ft</b> <span>({m} m&sup2;)</span>',
+      area: 'Marked area: <b>{ft} sq ft</b> <span>({m} m&sup2;)</span><br>Fits about <b>{p} solar panels</b> <span>(roughly {kw} kW)</span><br><small>A first estimate assuming half the area is usable. We confirm it on the site visit.</small>',
       noOutline: 'Please mark your roof on the map first (at least 3 corners).',
       need: 'Please add your name and phone number.',
       fail: 'Sorry, that did not send. Please try again, or email us at lumoenergy.sales@gmail.com.',
@@ -38,7 +44,7 @@
     mr: {
       none: 'अजून आकार नाही. नकाशावर तुमच्या छताच्या कोपऱ्यांवर टॅप करा.',
       more: 'पुढे चला: अजून किमान {n} कोपरे टॅप करा.',
-      area: 'चिन्हांकित क्षेत्र: <b>{ft} चौ. फूट</b> <span>({m} चौ. मी.)</span>',
+      area: 'चिन्हांकित क्षेत्र: <b>{ft} चौ. फूट</b> <span>({m} चौ. मी.)</span><br>अंदाजे <b>{p} सोलर पॅनेल</b> बसू शकतात <span>(सुमारे {kw} kW)</span><br><small>अर्धे क्षेत्र वापरता येईल असे गृहीत धरून केलेला प्राथमिक अंदाज. साइट भेटीत आम्ही तो निश्चित करतो.</small>',
       noOutline: 'कृपया आधी नकाशावर तुमचे छत चिन्हांकित करा (किमान 3 कोपरे).',
       need: 'कृपया तुमचे नाव आणि फोन नंबर लिहा.',
       fail: 'माफ करा, हे पाठवले गेले नाही. पुन्हा प्रयत्न करा, किंवा lumoenergy.sales@gmail.com वर ईमेल करा.',
@@ -137,12 +143,15 @@
     if (pts.length < 3) {
       areaEl.classList.remove('ok');
       areaEl.innerHTML = pts.length ? t('more', { n: 3 - pts.length }) : t('none');
-      ['latitude', 'longitude', 'area_sq_m', 'area_sq_ft', 'outline_points', 'google_maps_link'].forEach(function (k) { f[k].value = ''; });
+      ['latitude', 'longitude', 'area_sq_m', 'area_sq_ft', 'estimated_panels', 'estimated_kw', 'outline_points', 'google_maps_link'].forEach(function (k) { f[k].value = ''; });
       return;
     }
     var m2 = areaM2(pts), c = centre(pts);
     areaEl.classList.add('ok');
-    areaEl.innerHTML = t('area', { ft: num(m2 * 10.7639), m: num(m2) });
+    var np = panels(m2);
+    areaEl.innerHTML = t('area', { ft: num(m2 * 10.7639), m: num(m2), p: num(np), kw: kw(np) });
+    f.estimated_panels.value = np;
+    f.estimated_kw.value = kw(np);
     f.latitude.value = c.lat.toFixed(6);
     f.longitude.value = c.lng.toFixed(6);
     f.area_sq_m.value = Math.round(m2);
@@ -263,8 +272,8 @@
         var m2 = areaM2(pts), ctr = centre(pts);
         g.fillStyle = '#010B13'; g.fillRect(0, H - CAP, W, CAP);
         g.fillStyle = '#F07A3E'; g.fillRect(0, H - CAP, 8, CAP);
-        g.fillStyle = '#ffffff'; g.font = '600 26px Inter, Arial, sans-serif';
-        g.fillText('Marked area: ' + num(m2 * 10.7639) + ' sq ft (' + num(m2) + ' m²)', 28, H - CAP + 32);
+        g.fillStyle = '#ffffff'; g.font = '600 23px Inter, Arial, sans-serif';
+        g.fillText('Marked area: ' + num(m2 * 10.7639) + ' sq ft (' + num(m2) + ' m²)   ·   about ' + num(panels(m2)) + ' panels (' + kw(panels(m2)) + ' kW)', 28, H - CAP + 32);
         g.fillStyle = '#9aa5ae'; g.font = '18px Inter, Arial, sans-serif';
         g.fillText(ctr.lat.toFixed(6) + ', ' + ctr.lng.toFixed(6) + '   ·   Imagery © Esri, Maxar   ·   Lumo Energy', 28, H - CAP + 58);
         try { cv.toBlob(function (bl) { bl ? resolve(bl) : reject(); }, 'image/jpeg', 0.85); } catch (err) { reject(err); }
