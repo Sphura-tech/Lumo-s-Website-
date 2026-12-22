@@ -9,16 +9,18 @@
 .fc .fine{font-size:13px;color:var(--muted);margin-top:20px}
 .fc .ctas{margin-top:28px}
 .fnum{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:15px;font-weight:500;color:var(--rust-3)}
-.fnum b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--rust);color:#fff;font:600 17px "Inter Tight",sans-serif}
+/* the "O" of the logo: a white ring round a rust sun */
+.fnum b{display:grid;place-items:center;width:34px;height:34px;margin:0 8px;border-radius:50%;background:var(--rust);color:#fff;font:600 17px "Inter Tight",sans-serif;box-shadow:0 0 0 4px var(--black),0 0 0 8px #fff}
 .fnum em{font-style:normal;color:var(--muted)}
 
 /* The story */
 .film-live .film{height:1500vh}
-.film-live .film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
-  background:radial-gradient(70% 60% at 66% 46%,#16303f 0,rgba(10,28,40,.7) 45%,transparent 100%)}
+.film-live .film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--black)}
 .film-live .film canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s var(--ease)}
 .film-live .film-stage.ready canvas{opacity:1}
 .film-live .film-stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(1,11,19,.94),rgba(1,11,19,.82) 26%,rgba(1,11,19,.45) 38%,transparent 52%),linear-gradient(0deg,rgba(1,11,19,.85),transparent 20%)}
+/* fine film grain and darker corners */
+.film-live .flabels::before{content:"";position:absolute;inset:0;opacity:.04;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='2 0 0 0 -.5 2 0 0 0 -.5 2 0 0 0 -.5 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 .film-live .film-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;background:linear-gradient(0deg,var(--black),transparent)}
 .film-live .fcards{position:absolute;z-index:3;inset:84px auto 96px max(24px,calc((100vw - var(--max))/2 + 24px));width:min(410px,34vw);max-width:none;margin:0;padding:0;align-items:center}
 .film-live .fc{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(34px);transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
@@ -30,11 +32,12 @@
 /* Labels on the scene */
 .film-live .flabels{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
 .flabels span{position:absolute;left:0;top:0;opacity:0;width:max-content;will-change:transform}
-.flabels b{position:absolute;bottom:30px;left:0;transform:translateX(-50%);width:max-content;background:rgba(1,11,19,.88);color:#fff;font-weight:500;font-size:14px;line-height:1.3;padding:7px 13px;border-radius:999px}
+.flabels b{position:absolute;bottom:30px;left:0;transform:translateX(-50%);width:max-content;background:rgba(1,11,19,.88);color:#fff;font-weight:500;font-size:14px;line-height:1.3;padding:8px 13px;border-radius:5px;border-left:3px solid var(--rust-2)}
 .flabels span::before{content:"";position:absolute;left:-.75px;bottom:4px;width:1.5px;height:26px;background:#fff}
-.flabels span::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(210,85,28,.7)}
+.flabels span::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--rust-2);box-shadow:0 0 0 2px var(--black),0 0 0 4.5px #fff}
 .flabels span{padding:0 0 0 0}
 .flabels span b{white-space:nowrap}
+.flabels .flat::before,.flabels .flat::after{display:none}.flabels .flat b{bottom:auto;transform:translate(-50%,-50%)}
 
 /* Play button and the seven steps */
 .film-live .fbar{display:flex;align-items:flex-end;gap:8px;position:absolute;z-index:4;bottom:22px;left:max(24px,calc((100vw - var(--max))/2 + 24px));right:max(96px,calc((100vw - var(--max))/2 + 24px))}
@@ -55,15 +58,17 @@ html[lang="mr"] .fc h2{font-size:clamp(26px,2.7vw,38px)}
 
 @media (max-width:900px){
   .film-live .film{height:1250vh}
-  .film-live .film-stage{background:radial-gradient(110% 45% at 50% 36%,#16303f 0,rgba(10,28,40,.7) 50%,transparent 100%)}
   .film-live .film-stage::before{background:linear-gradient(0deg,var(--black) 24%,rgba(1,11,19,.75) 38%,transparent 52%)}
   .film-live .fcards{inset:auto 20px 88px;width:auto;align-items:end}
   .fc h1{font-size:clamp(32px,9vw,46px)}.fc h2{font-size:clamp(25px,7vw,34px)}
   html[lang="mr"] .fc h1{font-size:clamp(28px,8vw,40px)}html[lang="mr"] .fc h2{font-size:clamp(23px,6.4vw,30px)}
   .fc p{font-size:15.5px;line-height:1.5;margin-top:10px;max-width:56ch}
   .fc .ctas{margin-top:16px}.fc .fine{margin-top:12px;font-size:12.5px}
-  .fnum{margin-bottom:10px}.fnum b{width:32px;height:32px;font-size:15px}
+  .flabels .wide{display:none}
+  .fnum{margin-bottom:18px}.fnum b{width:32px;height:32px;font-size:15px}
   .film-live .fbar{left:20px;right:88px;gap:5px}
   .fseg span{display:none}
   .flabels b{font-size:13px;padding:5px 11px}
 }
+/* Step number appears together with its heading */
+.fc .fnum,.fc .fnum *{transition:none!important}
