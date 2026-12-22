@@ -16,7 +16,9 @@
 <link rel="stylesheet" href="film.css">
 <script>try{if(localStorage.getItem('lumo-lang')==='mr')document.documentElement.lang='mr'}catch(e){}
 /* The 3D journey needs WebGL and a reasonable device. Otherwise the opening is a still picture. */
-if(window.WebGL2RenderingContext&&!(navigator.connection&&navigator.connection.saveData)&&!(navigator.deviceMemory<=2))document.documentElement.classList.add('film-live')</script>
+/* No graphics chip (or Google's page test) also gets the still picture: drawing 3D in software freezes the page. */
+function gpu(){try{return !!document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true})}catch(e){return false}}
+if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.connection.saveData)&&!(navigator.deviceMemory<=2))document.documentElement.classList.add('film-live')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28"}}</script>
 </head>
 <body>
