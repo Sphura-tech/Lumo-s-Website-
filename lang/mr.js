@@ -228,7 +228,7 @@ window.LUMO_MR = {
   "ft.sub": "सोलर अनुदान",
   "ft.contact": "संपर्क",
   "ft.msg": "संदेश पाठवा",
-  "ft.rights": "Sphura Technologies Pvt Ltd. सर्व हक्क राखीव.",
+  "ft.rights": "Lumo Energy. सर्व हक्क राखीव.",
 
   "q.btn": "मोफत कोटेशन मिळवा",
   "q.label": "मोफत कोटेशन",
