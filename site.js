@@ -243,7 +243,8 @@
   });
 
   /* ---------- Start ---------- */
-  applyLang(doc.lang === 'mr' ? 'mr' : 'en');
+  // the city guides are English only and have no language switch, so leave the visitor's choice alone there
+  if (langBtns.length || doc.lang === 'mr') applyLang(doc.lang === 'mr' ? 'mr' : 'en');
   var start = location.hash && document.getElementById(location.hash.slice(1));
   if (start && start.getAttribute('role') === 'tabpanel') {
     var t = document.querySelector('[aria-controls="' + start.id + '"]');

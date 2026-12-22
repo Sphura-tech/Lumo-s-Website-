@@ -594,3 +594,39 @@ body.quote-open{overflow:hidden}
 .film-link:hover .arr{transform:translateX(6px)}
 @media (max-width:700px){.film-link{grid-template-columns:1fr auto;gap:0 16px;padding:0 22px 24px 0}.film-link svg{grid-column:1/-1;width:calc(100% + 22px);max-height:170px;margin-bottom:20px}.film-link>span:first-of-type{padding-left:22px}}
 @media (prefers-reduced-motion:reduce){.film-link *{animation:none!important}.hero-photo,.hero .wrap{transform:none;opacity:1}.hero-photo{opacity:.38}@view-transition{navigation:none}}
+
+/* ---------- City guides (solar-*.html) and the links to them ---------- */
+.guide{padding:140px 0 100px}
+.guide article>*{max-width:760px}
+.guide h1{font-size:clamp(38px,6vw,68px);margin:14px 0 26px}
+.guide h2{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:56px 0 16px}
+.guide p,.guide li{color:#c3cad0;font-size:17px;line-height:1.65}
+.guide p+p{margin-top:16px}
+.guide h1+p{font-size:19px;color:var(--text)}
+.guide ul,.guide ol{padding-left:22px;display:grid;gap:10px;margin:14px 0}
+.guide li b,.guide p b{color:var(--text)}
+.guide article a:not(.btn){text-underline-offset:3px}
+.guide .g-crumb{font-size:14px;color:var(--muted)}
+.guide .fine{font-size:14px;line-height:1.55;margin-top:18px;opacity:1;color:var(--muted)}
+.guide table{width:100%;border-collapse:collapse;margin:20px 0}
+.guide th,.guide td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+.guide th{font-weight:600;font-size:14px;color:var(--muted)}
+.guide .g-note{background:var(--black-3);border-radius:14px;padding:18px 20px;margin:20px 0}
+.guide .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.g-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g-nums b{display:block;font:600 clamp(32px,4.4vw,50px)/1.1 "Inter Tight",sans-serif;color:var(--rust-3)}
+.g-nums span{color:var(--muted);font-size:15px}
+.g-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.guide article>.g-cards{max-width:none}
+.g-cards a{display:block;background:var(--black-3);border-radius:16px;padding:24px;text-decoration:none;transition:background .25s}
+.g-cards a:hover{background:#16303f}
+.g-cards b{display:block;font:600 22px/1.2 "Inter Tight",Mukta,sans-serif}
+.g-cards span{display:block;color:var(--muted);font-size:15px;margin-top:8px}
+.g-more{display:flex;flex-wrap:wrap;gap:10px 28px}
+.g-more a{text-underline-offset:4px;padding:8px 0}
+.lang-link{border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;flex-shrink:0}
+html[lang="mr"] .guide h1,html[lang="mr"] .guide h2{letter-spacing:0;line-height:1.3}
+footer .social a{margin-right:14px;display:inline-block}
+@media (min-width:901px){.foot{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+@media (max-width:900px){.guide{padding-top:120px}.g-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.g-cards{grid-template-columns:1fr}.g-nums{grid-template-columns:1fr;gap:16px}}

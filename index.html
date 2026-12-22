@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumo Energy | Solar for homes and businesses in India</title>
-<meta name="description" content="Lumo Energy, a Sphura company, designs, supplies and installs solar for homes, housing societies and businesses across India, and helps homeowners claim government solar subsidies.">
+<title>Rooftop Solar in Mumbai, Pune &amp; Nashik | Lumo Energy</title>
+<meta name="description" content="Lumo Energy designs and installs rooftop solar for homes, housing societies and businesses in Mumbai, Navi Mumbai, Pune, Nashik and across Maharashtra. Outline your roof for a free quotation.">
+<link rel="canonical" href="https://lumoenergy.in/">
 <meta property="og:title" content="Lumo Energy | Solar, engineered to perform">
-<meta property="og:description" content="Residential and commercial solar EPC across India.">
+<meta property="og:description" content="Rooftop solar for homes, housing societies and businesses in Mumbai, Pune, Nashik and across Maharashtra.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumo Energy">
+<meta property="og:image" content="https://lumoenergy.in/img/opening.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://lumoenergy.in/">
 <meta name="theme-color" content="#010B13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23010B13'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23D2551C'/%3E%3C/svg%3E">
@@ -16,7 +21,10 @@
 <link rel="stylesheet" href="film.css">
 <script>try{if(localStorage.getItem('lumo-lang')==='mr')document.documentElement.lang='mr'}catch(e){}
 /* The 3D journey needs WebGL and a reasonable device. Otherwise the opening is a still picture. */
-if(window.WebGL2RenderingContext&&!(navigator.connection&&navigator.connection.saveData)&&!(navigator.deviceMemory<=2))document.documentElement.classList.add('film-live')</script>
+/* No graphics chip (or Google's speed test) also gets the still picture: drawing 3D in software freezes the page. */
+function gpu(){try{return !!document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true})}catch(e){return false}}
+if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.connection.saveData)&&!(navigator.deviceMemory<=2))document.documentElement.classList.add('film-live')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lumoenergy.in/#website","url":"https://lumoenergy.in/","name":"Lumo Energy","inLanguage":["en","mr"]},{"@type":"HomeAndConstructionBusiness","@id":"https://lumoenergy.in/#business","name":"Lumo Energy","url":"https://lumoenergy.in/","description":"Rooftop solar design and installation for homes, housing societies and businesses.","image":"https://lumoenergy.in/img/opening.jpg","address":{"@type":"PostalAddress","streetAddress":"Dadar West","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400028","addressCountry":"IN"},"areaServed":[{"@type":"City","name":"Mumbai"},{"@type":"City","name":"Navi Mumbai"},{"@type":"City","name":"Pune"},{"@type":"City","name":"Nashik"},{"@type":"State","name":"Maharashtra"}],"sameAs":["https://www.instagram.com/lumoenergyindia/","https://www.youtube.com/@LumoEnergyIndia","https://x.com/lumoenergyindia","https://www.linkedin.com/in/lumo-energy-ba088735a/"]}]}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28"}}</script>
 </head>
 <body>
@@ -434,6 +442,18 @@ if(window.WebGL2RenderingContext&&!(navigator.connection&&navigator.connection.s
     </div>
   </section>
 
+  <!-- SOLAR BY CITY: links to the city guides (solar-*.html) -->
+  <section id="cities">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="label" data-i18n="loc.label">Solar in your city</span><h2 data-i18n="loc.h2">Going solar in Maharashtra.</h2></div>
+        <p class="lead" data-i18n="loc.lead">Your electricity company, your terrace and your weather all change the plan. Start with the guide for your city.</p>
+      </div>
+      <div class="g-cards reveal"><a href="solar-mumbai.html"><b data-i18n="loc.mum">Mumbai</b><span data-i18n="loc.mump">Four electricity companies, shared terraces and sea air.</span></a><a href="solar-navi-mumbai.html"><b data-i18n="loc.nmum">Navi Mumbai</b><span data-i18n="loc.nmump">Row houses, societies and CIDCO leases.</span></a><a href="solar-pune.html"><b data-i18n="loc.pune">Pune</b><span data-i18n="loc.punep">Raised terrace frames, large societies and a tax concession.</span></a><a href="solar-nashik.html"><b data-i18n="loc.nas">Nashik</b><span data-i18n="loc.nasp">Private terraces, cold storage and factories.</span></a></div>
+      <p class="g-more reveal"><a href="solar-maharashtra.html" data-i18n="loc.more">Subsidies and net metering across Maharashtra</a> <a href="solar-maharashtra-mr.html" lang="mr" hreflang="mr">मराठीत वाचा</a></p>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="cta">
     <div class="wrap">
@@ -501,7 +521,8 @@ if(window.WebGL2RenderingContext&&!(navigator.connection&&navigator.connection.s
         <p data-i18n="ft.tag">Solar, engineered to perform. Across India.</p>
       </div>
       <div><h4 data-i18n="ft.explore">EXPLORE</h4><ul><li><a href="#residential" data-i18n="nav.res">Residential</a></li><li><a href="process.html" data-i18n="fl.h">Watch how it's installed</a></li><li><a href="#res-subsidy" data-i18n="ft.sub">Solar subsidies</a></li><li><a href="#commercial" data-i18n="nav.ind">Commercial</a></li><li><a href="#mission" data-i18n="nav.mission">Mission</a></li><li><a href="#luminaries" data-i18n="nav.lum">Luminary Network</a></li><li><a href="#about" data-i18n="nav.about">About us</a></li></ul></div>
-      <div><h4 data-i18n="ft.contact">CONTACT</h4><ul><li><a href="mailto:lumoenergy.sales@gmail.com">lumoenergy.sales@gmail.com</a></li><li><a href="#contact" data-i18n="ft.msg">Send a message</a></li></ul></div>
+      <div><h4 data-i18n="loc.foot">SOLAR BY CITY</h4><ul><li><a href="solar-mumbai.html" data-i18n="loc.mum">Mumbai</a></li><li><a href="solar-navi-mumbai.html" data-i18n="loc.nmum">Navi Mumbai</a></li><li><a href="solar-pune.html" data-i18n="loc.pune">Pune</a></li><li><a href="solar-nashik.html" data-i18n="loc.nas">Nashik</a></li><li><a href="solar-maharashtra.html" data-i18n="loc.mah">Maharashtra guide</a></li><li><a href="solar-maharashtra-mr.html" lang="mr" hreflang="mr">मराठी माहिती</a></li></ul></div>
+      <div><h4 data-i18n="ft.contact">CONTACT</h4><ul><li><a href="mailto:lumoenergy.sales@gmail.com">lumoenergy.sales@gmail.com</a></li><li><a href="#contact" data-i18n="ft.msg">Send a message</a></li><li class="social"><a href="https://www.instagram.com/lumoenergyindia/" rel="me">Instagram</a> <a href="https://www.youtube.com/@LumoEnergyIndia" rel="me">YouTube</a> <a href="https://x.com/lumoenergyindia" rel="me">X</a> <a href="https://www.linkedin.com/in/lumo-energy-ba088735a/" rel="me">LinkedIn</a></li></ul></div>
     </div>
     <div class="legal"><span>&copy; <span id="yr">2026</span> <span data-i18n="ft.rights">Lumo Energy. All rights reserved.</span></span></div>
   </div>
