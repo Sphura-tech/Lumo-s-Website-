@@ -1,0 +1,69 @@
+/* Animated process page (process.html) */
+.film{padding:0}
+/* Without WebGL: a readable list of steps */
+.film canvas,.flabels,.fbar,.film-page [data-film-play]{display:none}
+.fcards{max-width:760px;margin:0 auto;padding:150px 24px 80px;display:grid;gap:56px}
+.fc h1{font-size:clamp(40px,4.8vw,68px);text-wrap:balance}
+.fc h2{font-size:clamp(28px,3vw,44px);line-height:1.06;text-wrap:balance}
+.fc p{color:#b9c2c9;font-size:17px;margin-top:16px;max-width:44ch}
+.fc .fine{font-size:13px;color:var(--muted);margin-top:20px}
+.fc .ctas{margin-top:28px}
+.fnum{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:15px;font-weight:500;color:var(--rust-3)}
+.fnum b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--rust);color:#fff;font:600 17px "Inter Tight",sans-serif}
+.fnum em{font-style:normal;color:var(--muted)}
+
+/* The story */
+.film-live .film{height:1500vh}
+.film-live .film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  background:radial-gradient(70% 60% at 66% 46%,#16303f 0,rgba(10,28,40,.7) 45%,transparent 100%)}
+.film-live .film canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s var(--ease)}
+.film-live .film-stage.ready canvas{opacity:1}
+.film-live .film-stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(1,11,19,.94),rgba(1,11,19,.82) 26%,rgba(1,11,19,.45) 38%,transparent 52%),linear-gradient(0deg,rgba(1,11,19,.85),transparent 20%)}
+.film-live .film-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;background:linear-gradient(0deg,var(--black),transparent)}
+.film-live .fcards{position:absolute;z-index:3;inset:84px auto 96px max(24px,calc((100vw - var(--max))/2 + 24px));width:min(410px,34vw);max-width:none;margin:0;padding:0;align-items:center}
+.film-live .fc{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(34px);transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
+.film-live .fc.past{transform:translateY(-34px)}
+.film-live .fc.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s var(--ease) .18s,transform .8s var(--ease) .18s,visibility 0s}
+.film-live .film-page [data-film-play]{display:inline-flex}
+.film-live .film-page [data-film-play][hidden],#fplay[hidden]{display:none!important}
+
+/* Labels on the scene */
+.film-live .flabels{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
+.flabels span{position:absolute;left:0;top:0;opacity:0;width:max-content;will-change:transform}
+.flabels b{position:absolute;bottom:30px;left:0;transform:translateX(-50%);width:max-content;background:rgba(1,11,19,.88);color:#fff;font-weight:500;font-size:14px;line-height:1.3;padding:7px 13px;border-radius:999px}
+.flabels span::before{content:"";position:absolute;left:-.75px;bottom:4px;width:1.5px;height:26px;background:#fff}
+.flabels span::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(210,85,28,.7)}
+.flabels span{padding:0 0 0 0}
+.flabels span b{white-space:nowrap}
+
+/* Play button and the seven steps */
+.film-live .fbar{display:flex;align-items:flex-end;gap:8px;position:absolute;z-index:4;bottom:22px;left:max(24px,calc((100vw - var(--max))/2 + 24px));right:max(96px,calc((100vw - var(--max))/2 + 24px))}
+#fplay{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--rust);cursor:pointer;margin-right:10px;transition:background .3s,transform .3s var(--ease)}
+#fplay:hover{background:var(--rust-2)}#fplay:active{transform:scale(.94)}
+#fplay svg{width:22px;fill:#fff;display:block;margin:auto}
+#fplay .pa,#fplay[aria-pressed="true"] .pl{display:none}#fplay[aria-pressed="true"] .pa{display:block}
+.fseg{--f:0;flex:1 1 0;min-width:0;height:48px;padding:0 0 15px;background:none;border:0;color:var(--muted);cursor:pointer;text-align:left;position:relative;font:500 13px Inter,Mukta,sans-serif;display:flex;gap:7px;align-items:flex-end;transition:color .3s}
+.fseg:nth-of-type(6){flex-grow:2.6}
+.fseg i{position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.fseg i::after{content:"";position:absolute;inset:0;background:var(--rust-3);transform:scaleX(var(--f));transform-origin:0 50%}
+.fseg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fseg b{font-weight:600}
+.fseg:hover,.fseg[aria-current]{color:#fff}
+#fplay:focus-visible,.fseg:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}#fplay:focus-visible{border-radius:50%}
+html[lang="mr"] .fc h1{font-size:clamp(34px,3.8vw,54px)}
+html[lang="mr"] .fc h2{font-size:clamp(26px,2.7vw,38px)}
+
+@media (max-width:900px){
+  .film-live .film{height:1250vh}
+  .film-live .film-stage{background:radial-gradient(110% 45% at 50% 36%,#16303f 0,rgba(10,28,40,.7) 50%,transparent 100%)}
+  .film-live .film-stage::before{background:linear-gradient(0deg,var(--black) 24%,rgba(1,11,19,.75) 38%,transparent 52%)}
+  .film-live .fcards{inset:auto 20px 88px;width:auto;align-items:end}
+  .fc h1{font-size:clamp(32px,9vw,46px)}.fc h2{font-size:clamp(25px,7vw,34px)}
+  html[lang="mr"] .fc h1{font-size:clamp(28px,8vw,40px)}html[lang="mr"] .fc h2{font-size:clamp(23px,6.4vw,30px)}
+  .fc p{font-size:15.5px;line-height:1.5;margin-top:10px;max-width:56ch}
+  .fc .ctas{margin-top:16px}.fc .fine{margin-top:12px;font-size:12.5px}
+  .fnum{margin-bottom:10px}.fnum b{width:32px;height:32px;font-size:15px}
+  .film-live .fbar{left:20px;right:88px;gap:5px}
+  .fseg span{display:none}
+  .flabels b{font-size:13px;padding:5px 11px}
+}

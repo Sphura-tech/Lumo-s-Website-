@@ -11,6 +11,17 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
   requestAnimationFrame(function () { document.body.classList.add('ready'); });
 
+  var hero = document.querySelector('.hero');
+  var flows = Array.prototype.slice.call(document.querySelectorAll('.flow'));
+  // numbered steps light up as they pass the middle of the screen
+  function readFlow(f) {
+    var r = f.getBoundingClientRect();
+    if (!r.height || r.bottom < 0 || r.top > window.innerHeight) return;
+    var line = window.innerHeight * 0.62;
+    f.style.setProperty('--read', Math.min(1, Math.max(0, (line - r.top) / r.height)).toFixed(3));
+    Array.prototype.forEach.call(f.children, function (li) { li.classList.toggle('read', li.getBoundingClientRect().top + 38 < line); });
+  }
+
   /* ---------- Header state + scroll progress ---------- */
   var ticking = false;
   function onScroll() {
@@ -21,6 +32,8 @@
       hdr.classList.toggle('scrolled', y > 40);
       var max = doc.scrollHeight - window.innerHeight;
       if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+      if (hero && y < hero.offsetHeight) hero.style.setProperty('--sy', y);
+      flows.forEach(readFlow);
       spy();
       ticking = false;
     });
