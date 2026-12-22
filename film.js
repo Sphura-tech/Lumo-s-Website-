@@ -156,9 +156,9 @@ const weather = (look, color, o = {}, relief = .012) => {
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*ro,.05,1.);')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 sp=-vViewPosition, sx=dFdx(sp), sy=dFdy(sp), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1);
-          vec3 gr=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2)*${relief.toFixed(4)}; normal=normalize(abs(dt)*normal-gr); }`)
+          vec3 gr=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2)*${relief.toFixed(4)}; normal=normalize(max(abs(dt),1e-9)*normal-gr); }`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        float wv=length(vP-vec3(0.,6.4,0.))-uWave.x; totalEmissiveRadiance+=glow+vec3(1.,.16,.025)*uWave.y*(exp(-wv*wv*18.)*2.4+step(wv,0.)*exp(wv*.9)*.32);`);
+        float wv=length(vP-vec3(0.,6.4,0.))-uWave.x; totalEmissiveRadiance+=glow+vec3(1.,.16,.025)*uWave.y*(exp(-wv*wv*18.)*2.4+step(wv,0.)*exp(min(wv,0.)*.9)*.32);`);
   };
   m.customProgramCacheKey = () => look + relief;
   return m;
@@ -180,7 +180,7 @@ const RUST = 0xff7a35;
 const tex = (w, h, draw) => {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
 };
 /* window glass: sky reflections by day, a curtained room by night */
 const roomTex = tex(128, 128, (g, w, h) => {
@@ -492,7 +492,7 @@ const dc = run([[3.9, R + .07, 1.5], [5.85, R + .07, 1.5], [5.85, OVER, 1.5], [W
 const dc2 = run([[W + .1, 1.85, 1.3], [W + .1, 1.85, .95]], .04, M.pipe);
 const ac = run([[W + .1, 1.85, .25], [W + .1, 1.85, -.1]], .04, M.pipe);
 const ac2 = run([[W + .1, 1.85, -.5], [W + .1, 1.85, -1.1]], .04, M.pipe);
-const service = run([[W + .08, 2.1, -1.35], [W + .08, 5.3, -1.35], [W + .3, 5.35, -1.3], [8.4, 5.55, .6], [11.6, 6.35, 3.2]], .025, M.tank);
+const service = run([[W + .08, 2.1, -1.35], [W + .08, 5.3, -1.35], [W + .3, 5.35, -1.3], [8.4, 5.5, -3.4], [11.6, 6.35, -6.6]], .025, M.tank);
 const eLA = run([[5.45, R + 2.56, -2.3], [5.82, R + 2.56, -2.3], [5.82, OVER, -2.3], [W + .1, OVER, -2.3], [W + .1, .05, -2.3], [8.4, .05, -2.9]], .035, M.copper);
 const eInv = run([[W + .1, 1.5, .6], [W + .1, .05, .6], [8.4, .05, .1]], .03, M.green);
 const ePan = run([[2.03, R + .95, 2.5], [2.03, R + .05, 2.5], [5.85, R + .05, 2.5], [5.85, OVER, 2.5], [W + .1, OVER, 2.5], [W + .1, .05, 2.5], [8.4, .05, 3.1]], .03, M.green);
@@ -501,8 +501,8 @@ const mast = new THREE.Group(); mast.position.set(5.3, R + 2.55, -2.35); scene.a
 cyl(.035, .05, 2.4, M.steel, 0, 0, 0, mast, 10); cyl(.002, .035, .45, M.copper, 0, 2.4, 0, mast, 10); cyl(.18, .2, .06, M.steel, 0, 0, 0, mast);
 
 /* electricity pole */
-cyl(.11, .17, 7.4, M.slab, 11.6, 0, 3.2, scene, 12); box(.09, .09, 1.9, M.dark, 11.6, 6.5, 3.2); box(.09, .09, 1.3, M.dark, 11.6, 5.9, 3.2);
-[2.4, 3.2, 4].forEach(z => [-1, 1].forEach(s => run([[11.6, 6.65, z], [11.6, 6.1, z + s * 11], [11.6, 5.95, z + s * 15], [11.6, 6.2, z + s * 20], [11.6, 6.7, z + s * 30]], .012, M.tank).grow(1)));
+cyl(.11, .17, 7.4, M.slab, 11.6, 0, -6.6, scene, 12); box(1.9, .09, .09, M.dark, 11.6, 6.5, -6.6); box(1.3, .09, .09, M.dark, 11.6, 5.9, -6.6);
+[-.8, 0, .8].forEach(o => [-1, 1].forEach(s => run([[11.6 + o, 6.65, -6.6], [11.6 + o + s * 11, 6.1, -6.6 - o], [11.6 + o + s * 15, 5.95, -6.6 - o], [11.6 + o + s * 20, 6.2, -6.6 - o], [11.6 + o + s * 30, 6.7, -6.6 - o]], .016, M.tank).grow(1)));
 
 /* boxes on the wall */
 const screenTex = tex(128, 80, (g, w, h) => { g.fillStyle = '#04141c'; g.fillRect(0, 0, w, h); g.strokeStyle = '#6df0a6'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(14, 58); g.bezierCurveTo(44, 56, 40, 18, 64, 18); g.bezierCurveTo(88, 18, 84, 56, 114, 58); g.stroke(); });
@@ -595,7 +595,7 @@ const CAM = [
   [4.2, 6, 1.4, 56, 25, 18.5], [6.1, 2, .3, 86, 6, 10.2], [3.6, 5.5, -.6, 46, 9, 47], [0, 7, .8, -8, 28, 21], [.6, 11, 0, 44, 7, 62], [0, 11.4, 0, 31, 6, 59]
 ];
 const look = new THREE.Vector3(), pos = new THREE.Vector3(), tmp = new THREE.Vector3(), ahead = new THREE.Vector3();
-let vw = 0, vh = 0, wide = true, far = 1;
+let ringFade = 1, vw = 0, vh = 0, wide = true, far = 1;
 function resize() {
   vw = stage.clientWidth; vh = stage.clientHeight; wide = vw > 900;
   renderer.setSize(vw, vh, false);
@@ -609,7 +609,7 @@ function resize() {
 function aim(time) {
   const i = clamp(Math.floor(T), 0, CAM.length - 1), l = T - i, a = CAM[Math.max(0, i - 1)], b = CAM[i], t = io(clamp(l / .55));
   const k = a.map((v, n) => mix(v, b[n], t));
-  const az = (k[3] + (l - .5) * 6 * t + (reduce ? 0 : Math.sin(time * .2) * .8)) * PI / 180, el = k[4] * PI / 180, d = k[5] * mix(1, far, clamp((k[5] - 6) / 12, wide ? .5 : .85, 1));
+  const az = (k[3] + mix(i ? 3 : 0, (l - .5) * 6, t) + (reduce ? 0 : Math.sin(time * .2) * .8)) * PI / 180, el = k[4] * PI / 180, d = k[5] * mix(1, far, clamp((k[5] - 6) / 12, wide ? .5 : .85, 1));
   look.set(k[0], k[1] + (!wide && k[5] > 30 ? 1.3 * clamp((k[5] - 30) / 6) : 0), k[2]);
   pos.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d).add(look);
   camera.position.copy(pos); camera.lookAt(look); camera.updateMatrixWorld();
@@ -618,8 +618,7 @@ function aim(time) {
   const D = d + 11, rad = (wide ? mix(.25, .185, io(p(.9, 1.2))) : .125) * D * 2 * Math.tan(12.5 * PI / 180);
   tmp.copy(look).project(camera); tmp.y = wide ? .26 : .5; tmp.z = .5; tmp.unproject(camera).sub(camera.position).normalize();
   ring.position.copy(camera.position).addScaledVector(tmp, D / tmp.dot(camera.getWorldDirection(ahead))); ring.quaternion.copy(camera.quaternion); ring.scale.setScalar(rad / RR);
-  ring.visible = el < .3; ring.updateMatrixWorld();
-
+  ring.visible = el < .32; ringFade = 1 - clamp((el - .17) / .14); ring.updateMatrixWorld();
 }
 
 /* ---------- place everything for the current T ---------- */
@@ -651,8 +650,8 @@ function update(time) {
   if (appr) ringU.arc.value.set(io(p(4.3, 4.46)), io(p(4.48, 4.64)), io(p(4.6, 4.74))); else ringU.arc.value.set(1, 1, 1);
   const lock = io(p(13.42, 13.72)), fill = io(p(14.35, 14.8));
   ringU.white.value = sub ? 1 - io(p(14.05, 14.3)) : lock; ringU.dot.value = sub ? 1 - io(p(14.05, 14.3)) : io(p(13.2, 13.35)); ringU.dotY.value = mix(-1.35, 0, lock);
-  if (sub) { const f = p(14.05, 14.3) < 1 ? 1 : fill * 3; ringU.arc.value.set(clamp(f), clamp(f - 1), clamp(f - 2)); }
-  ringU.sym.value = sub ? io(p(14.34, 14.5)) : 0; ringU.amt.value = mix(.8, 1, Math.max(bills, dusk, lock)) * Math.max(1 - p(4.95, 5.12), p(12.95, 13.15));
+  if (sub) { const f = T < 14.35 ? 3 * (1 - io(p(14.12, 14.34))) : fill * 3; ringU.arc.value.set(clamp(f), clamp(f - 1), clamp(f - 2)); }
+  ringU.sym.value = sub ? io(p(14.34, 14.5)) : 0; ringU.amt.value = mix(.8, 1, Math.max(bills, dusk, lock)) * Math.max(1 - p(4.95, 5.12), p(12.95, 13.15)) * ringFade;
 
   // 2 survey
   dims.forEach((d, i) => { const s = out(p(2.2 + i * .08, 2.42 + i * .08)); d.visible = s > 0 && T < 3.95; d.scale.x = Math.max(s, .001); });
@@ -740,9 +739,9 @@ function pace(ms) {
   slow = clamp(slow + (ms > 26 ? 1 : -.5), 0, 40);
   if (slow >= 40 && ratio > .9) { ratio = Math.max(.85, ratio * .8); renderer.setPixelRatio(ratio); resize(); slow = 0; }
 }
-let last = 0, seen = true, first = true;
+let last = 0, seen = true, first = true, dim = 0, dimmed = 0;
 new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(film);
-new ResizeObserver(resize).observe(stage);
+new ResizeObserver(() => { resize(); if (!first) { update(performance.now() / 1000); renderer.render(scene, camera); } }).observe(stage);   // redraw at once, so a resize never shows an empty frame
 resize();
 function frame(now) {
   requestAnimationFrame(frame);
@@ -755,7 +754,12 @@ function frame(now) {
     const k = clamp((now - jump.t0) / jump.d); scrollTo(0, mix(jump.from, jump.to, io(k))); if (k === 1) jump = null;
   }
   const g = target();
-  if (reduce) T = Math.floor(g) + .8; else if (first || Math.abs(g - T) > 3 && !jump) T = g; else T += (g - T) * (1 - Math.exp(-dt * 7));
+  if (reduce) {                                                    // still scenes: fade from one to the next
+    const want = Math.floor(g) + .8;
+    dim = clamp(dim + (want !== T && !first ? dt / .16 : -dt / .3)); if (dim === 1 || first) T = want;
+  } else dim = clamp(dim - dt / .3);
+  if (dim !== dimmed) { canvas.style.transition = 'none'; canvas.style.opacity = labelBox.style.opacity = 1 - dim; dimmed = dim; }
+  if (reduce); else if (first || Math.abs(g - T) > 3 && !jump) T = g; else T += (g - T) * (1 - Math.exp(-dt * 7));
   update(now / 1000); ui();
   if (Math.abs(T - was) > 1e-4 || first || tick++ % 30 === 0) renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera);
   if (first) { first = false; stage.classList.add('ready'); }
