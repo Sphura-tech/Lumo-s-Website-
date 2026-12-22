@@ -96,3 +96,4 @@ html:not(.film-live) .home-film .fc:not(:first-child){display:none}
   html:not(.film-live) .home-film .film-stage{align-items:flex-end}
   html:not(.film-live) .home-film .film-stage::before{background:linear-gradient(0deg,var(--black) 24%,rgba(1,11,19,.75) 42%,transparent 60%)}
 }
+.film-live .home-film .no-3d,html:not(.film-live) .home-film .with-3d{display:none}
