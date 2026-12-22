@@ -713,7 +713,7 @@ function ui() {
 }
 
 /* ---------- scroll and play ---------- */
-const span = () => film.offsetHeight - stage.offsetHeight;
+const span = () => film.offsetHeight - stage.offsetHeight || 1;
 const target = () => clamp(-film.getBoundingClientRect().top / span()) * (N - .001);
 const yFor = t => scrollY + film.getBoundingClientRect().top + t / (N - .001) * span();
 let jump = null, playing = false;
@@ -764,4 +764,5 @@ function frame(now) {
   if (Math.abs(T - was) > 1e-4 || first || tick++ % 30 === 0) renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera);
   if (first) { first = false; stage.classList.add('ready'); }
 }
-document.fonts.ready.then(() => requestAnimationFrame(frame));
+// prepare every surface first, so the page stays responsive and the first frame is complete
+document.fonts.ready.then(() => { update(0); return renderer.compileAsync(scene, camera); }).catch(() => {}).then(() => requestAnimationFrame(frame));

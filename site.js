@@ -47,6 +47,9 @@
     var offset = hdr.offsetHeight - 1;
     var target = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
     if (reduce) { window.scrollTo(0, target); return; }
+    // leaving the opening story: skip straight past it instead of racing through every scene
+    var film = document.getElementById('film');
+    if (film && window.scrollY < film.offsetHeight - window.innerHeight && target >= film.offsetHeight - offset - 2) window.scrollTo(0, Math.max(window.scrollY, target - window.innerHeight * 0.7));
     var start = window.scrollY, dist = target - start;
     var dur = Math.min(1100, Math.max(450, Math.abs(dist) * 0.35));
     var t0 = null;

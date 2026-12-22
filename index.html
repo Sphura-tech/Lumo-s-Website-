@@ -13,7 +13,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Michroma&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>try{if(localStorage.getItem('lumo-lang')==='mr')document.documentElement.lang='mr'}catch(e){}</script>
+<link rel="stylesheet" href="film.css">
+<script>try{if(localStorage.getItem('lumo-lang')==='mr')document.documentElement.lang='mr'}catch(e){}
+/* The 3D journey needs WebGL and a reasonable device. Otherwise the opening is a still picture. */
+if(window.WebGL2RenderingContext&&!(navigator.connection&&navigator.connection.saveData)&&!(navigator.deviceMemory<=2))document.documentElement.classList.add('film-live')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28"}}</script>
 </head>
 <body>
 
@@ -43,18 +47,110 @@
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"><img class="hero-photo" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=2000&q=70" alt=""><div class="glow2"></div><div class="glow"></div><div class="gridfloor"></div></div>
-    <div class="wrap">
-      <h1 data-i18n="hero.h1">Solar, engineered <span>to perform.</span></h1>
-      <div class="hero-row">
-        <p class="lead" data-i18n="hero.lead">We design, supply and install solar for homes, housing societies and industry across India, end to end, and stay with you long after the switch-on.</p>
-        <div class="ctas">
-          <a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a>
-          <a class="btn btn-line" href="#residential" data-i18n="hero.cta1">Solar for my home</a>
-          <a class="btn btn-line" href="#commercial" data-i18n="hero.cta2">Solar for my business</a>
-        </div>
+  <!-- OPENING: the 3D journey (film.js, film.css). The same steps are in process.html; change both together.
+       Card text below is the English; Marathi is in lang/mr.js. -->
+  <section class="film home-film" id="film">
+    <div class="film-stage">
+      <picture class="film-poster"><source media="(max-width:900px)" srcset="img/opening-phone.jpg"><img src="img/opening.jpg" alt="" fetchpriority="high"></picture>
+      <canvas aria-hidden="true"></canvas>
+      <div class="flabels" aria-hidden="true">
+        <span class="flat" data-a="1.6" data-b="2" data-ring="0" data-r="0"><b data-i18n="fp.r0">One year of electricity bills</b></span>
+        <span data-a="4.44" data-b="4.98" data-ring="0.1667"><b data-i18n="fp.r1">Registered on the national portal</b></span>
+        <span data-a="4.62" data-b="4.98" data-ring="0.5"><b data-i18n="fp.r2">Feasibility check</b></span>
+        <span data-a="4.72" data-b="4.98" data-ring="0.8333"><b data-i18n="fp.r3">DISCOM approval</b></span>
+        <span data-a="2.4" data-b="3" data-at="0,14.4,3"><b data-i18n="fp.l1">Sun path checked for shade</b></span>
+        <span data-a="3.3" data-b="3.95" data-at="-4.5,6.5,-1"><b data-i18n="fp.l2">Shaded by the tank: kept clear</b></span>
+        <span data-a="3.7" data-b="3.95" data-at="-0.1,8.4,1.9"><b data-i18n="fp.l3">Your panel layout</b></span>
+        <span data-a="5.6" data-b="6" data-at="-2.3,6.5,2.42"><b data-i18n="fp.l4">Position of each leg</b></span>
+        <span data-a="6.6" data-b="7" data-at="2.1,6.85,2.42"><b data-i18n="fp.l5">Concrete block</b></span>
+        <span data-a="7.6" data-b="8" data-at="2.1,7.5,2.42"><b data-i18n="fp.l6">Galvanised steel frame</b></span>
+        <span data-a="7.7" data-b="8" data-at="-2.9,8.1,3.1"><b data-i18n="fp.l7">Tilted to face south</b></span>
+        <span data-a="8.88" data-b="9.05" data-at="-0.1,7,3"><b data-i18n="fp.l8">Roof stays usable below</b></span>
+        <span data-a="9.7" data-b="10" data-at="4.9,6.6,1.5"><b data-i18n="fp.l9">Conduit</b></span>
+        <span data-a="10.3" data-b="11" data-at="6.2,2.4,1.5"><b data-i18n="fp.l10">DC box</b></span>
+        <span data-a="10.5" data-b="11" data-at="6.2,2.55,0.6"><b data-i18n="fp.l11">Inverter</b></span>
+        <span data-a="10.68" data-b="11" data-at="6.2,2.4,-0.3"><b data-i18n="fp.l12">AC box</b></span>
+        <span data-a="10.82" data-b="11" data-at="6.2,1.45,-1.35"><b data-i18n="fp.l13">Electricity meter</b></span>
+        <span data-a="11.3" data-b="12" data-at="5.3,10.5,-2.35"><b data-i18n="fp.l14">Lightning arrester</b></span>
+        <span data-a="11.45" data-b="12" data-at="8.4,0.1,3.1"><b data-i18n="fp.l15">Earth pits</b></span>
+        <span data-a="13.4" data-b="14.05" data-at="6.2,2.2,-1.35"><b data-i18n="fp.l16">Net meter</b></span>
+        <span class="wide" data-a="13.6" data-b="14.05" data-at="10,5.9,-5"><b data-i18n="fp.l17">To the grid</b></span>
+      </div>
+      <div class="fcards">
+        <article class="fc on">
+          <h1 data-i18n="hero.h1">Solar, engineered <span>to perform.</span></h1>
+          <p data-i18n="fp.homep">See one home go from the first call to its own electricity. Scroll, or press play.</p>
+          <div class="ctas"><a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a><button class="btn btn-line" type="button" data-film-play><span data-i18n="fp.play">Play the story</span></button></div>
+          <p class="fine" data-i18n="fp.note">This is an illustration, not a photo of a Lumo project. Your layout will depend on your roof.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>1</b></span>
+          <h2 data-i18n="proc.s1h">Free call &amp; bill review</h2>
+          <p data-i18n="proc.s1p">Share a recent electricity bill. We estimate the right system size and what you could save.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>2</b></span>
+          <h2 data-i18n="proc.s2h">Home survey</h2>
+          <p data-i18n="proc.s2p">An engineer visits to check your roof, shading, structure and wiring.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>3</b></span>
+          <h2 data-i18n="proc.s3h">Design &amp; clear quote</h2>
+          <p data-i18n="proc.s3p">A custom layout, expected generation and one itemised price, with the subsidy shown separately.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>4</b></span>
+          <h2 data-i18n="proc.s4h">Subsidy registration &amp; approvals</h2>
+          <p data-i18n="proc.s4p">We register you on the national portal and get your DISCOM's approval to install.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>5</b><span data-i18n="fp.inst">Installation</span><em>1 / 8</em></span>
+          <h2 data-i18n="fp.ah">Clear and mark the roof</h2>
+          <p data-i18n="fp.ap">Things in the way are moved, the slab is swept, and a mark shows where every leg will stand.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>5</b><span data-i18n="fp.inst">Installation</span><em>2 / 8</em></span>
+          <h2 data-i18n="fp.bh">Set the concrete blocks</h2>
+          <p data-i18n="fp.bp">Most flat roofs in India are concrete slabs. Heavy blocks hold the system down in strong wind. If a roof needs bolts instead, every hole is sealed against leaks.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>5</b><span data-i18n="fp.inst">Installation</span><em>3 / 8</em></span>
+          <h2 data-i18n="fp.ch">Raise the steel frame</h2>
+          <p data-i18n="fp.cp">Tall galvanised steel posts and rails go up, tilted to face south, where the sun is for most of the year in India.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>5</b><span data-i18n="fp.inst">Installation</span><em>4 / 8</em></span>
+          <h2 data-i18n="fp.dh">Fix the panels</h2>
+          <p data-i18n="fp.dp">Panels are laid on the rails and clamped one by one. A raised frame lets air cool them from below and keeps your terrace usable.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>5</b><span data-i18n="fp.inst">Installation</span><em>5 / 8</em></span>
+          <h2 data-i18n="fp.eh">Run the cables</h2>
+          <p data-i18n="fp.ep">The panels are joined in a string. Cables run through conduit along the roof and down the wall, protected from sun and rain.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>5</b><span data-i18n="fp.inst">Installation</span><em>6 / 8</em></span>
+          <h2 data-i18n="fp.fh">Mount the inverter</h2>
+          <p data-i18n="fp.fp">The inverter turns the panels' DC power into the AC power your home uses. A protection box on each side can cut the power safely.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>5</b><span data-i18n="fp.inst">Installation</span><em>7 / 8</em></span>
+          <h2 data-i18n="fp.gh">Earthing and lightning protection</h2>
+          <p data-i18n="fp.gp">A lightning arrester stands taller than the panels, and separate earth pits carry any surge safely into the ground.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>5</b><span data-i18n="fp.inst">Installation</span><em>8 / 8</em></span>
+          <h2 data-i18n="fp.hh">Test it and leave it clean</h2>
+          <p data-i18n="fp.hp">Every clamp and connection is checked, the panels are wiped down and the roof is left tidy.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>6</b></span>
+          <h2 data-i18n="proc.s6h">Net meter, inspection &amp; switch-on</h2>
+          <p data-i18n="proc.s6p">We arrange the net meter and DISCOM inspection, then switch your system on and show you how it works.</p>
+        </article>
+        <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>7</b></span>
+          <h2 data-i18n="proc.s7h">Subsidy credited &amp; ongoing support</h2>
+          <p data-i18n="proc.s7p">We follow up until the subsidy reaches your bank account, and we're a call away whenever you need us.</p>
+          <div class="ctas"><a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a></div>
+        </article>
+      </div>
+      <a class="film-skip" href="#residential"><span data-i18n="fp.skip">Skip the story</span> <span aria-hidden="true">&darr;</span></a>
+      <div class="fbar">
+        <button id="fplay" type="button" aria-label="Play or pause the story" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+        <button class="fseg" type="button"><i></i><b>1</b><span data-i18n="fp.s1">Call</span></button>
+        <button class="fseg" type="button"><i></i><b>2</b><span data-i18n="fp.s2">Survey</span></button>
+        <button class="fseg" type="button"><i></i><b>3</b><span data-i18n="fp.s3">Design</span></button>
+        <button class="fseg" type="button"><i></i><b>4</b><span data-i18n="fp.s4">Approvals</span></button>
+        <button class="fseg" type="button"><i></i><b>5</b><span data-i18n="fp.s5">Installation</span></button>
+        <button class="fseg" type="button"><i></i><b>6</b><span data-i18n="fp.s6">Switch-on</span></button>
+        <button class="fseg" type="button"><i></i><b>7</b><span data-i18n="fp.s7">Subsidy</span></button>
       </div>
     </div>
   </section>
@@ -484,6 +580,23 @@
 
 <script src="lang/mr.js"></script>
 <script src="site.js"></script>
+<script type="module">
+/* The still picture shows at once; the 3D scene loads after the page, or as soon as someone scrolls or presses play. */
+const doc = document.documentElement;
+if (doc.classList.contains('film-live')) {
+  let started = false, want = false;
+  const btns = [...document.querySelectorAll('[data-film-play],#fplay')], ask = () => { want = true; start(); };
+  function start() {
+    if (started) return; started = true;
+    import('./film.js').then(() => { btns.forEach(b => b.removeEventListener('click', ask)); if (want) btns[0].click(); })
+      .catch(e => { console.error(e); doc.classList.remove('film-live'); });
+  }
+  btns.forEach(b => b.addEventListener('click', ask));
+  ['scroll', 'touchstart', 'wheel'].forEach(n => addEventListener(n, start, { once: true, passive: true }));
+  const soon = () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(start, { timeout: 1500 });
+  if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
+}
+</script>
 <script src="quote.js"></script>
 </body>
 </html>

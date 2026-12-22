@@ -1,7 +1,7 @@
 /* Animated process page (process.html) */
 .film{padding:0}
 /* Without WebGL: a readable list of steps */
-.film canvas,.flabels,.fbar,.film-page [data-film-play]{display:none}
+.film canvas,.flabels,.fbar,.film [data-film-play]{display:none}
 .fcards{max-width:760px;margin:0 auto;padding:150px 24px 80px;display:grid;gap:56px}
 .fc h1{font-size:clamp(40px,4.8vw,68px);text-wrap:balance}
 .fc h2{font-size:clamp(28px,3vw,44px);line-height:1.06;text-wrap:balance}
@@ -26,8 +26,9 @@
 .film-live .fc{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(34px);transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
 .film-live .fc.past{transform:translateY(-34px)}
 .film-live .fc.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s var(--ease) .18s,transform .8s var(--ease) .18s,visibility 0s}
-.film-live .film-page [data-film-play]{display:inline-flex}
-.film-live .film-page [data-film-play][hidden],#fplay[hidden]{display:none!important}
+.film-live .film [data-film-play]{display:inline-flex}
+.film .btn-line{background:rgba(1,11,19,.55)}
+.film-live .film [data-film-play][hidden],#fplay[hidden]{display:none!important}
 
 /* Labels on the scene */
 .film-live .flabels{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -72,3 +73,26 @@ html[lang="mr"] .fc h2{font-size:clamp(26px,2.7vw,38px)}
 }
 /* Step number appears together with its heading */
 .fc .fnum,.fc .fnum *{transition:none!important}
+
+/* ---------- The journey as the opening of the home page (index.html) ---------- */
+.film-poster{display:none}
+.home-film .film-poster{display:block;position:absolute;inset:0}
+.film-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.film-stage.ready .film-poster{visibility:hidden;transition:visibility 0s 1.4s}
+.home-film .fc h1 span{color:var(--rust-3)}
+.film-live .home-film{height:950vh}
+.film-skip{display:none}
+.film-live .film-skip{display:inline-flex;gap:8px;align-items:center;position:absolute;z-index:4;top:104px;right:max(24px,calc((100vw - var(--max))/2 + 24px));padding:10px 16px;border-radius:999px;background:rgba(1,11,19,.78);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:500;text-decoration:none;transition:background .3s}
+.film-skip:hover{background:var(--rust)}
+.film-skip:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* Without the 3D scene: one still opening screen; the steps are listed further down the page */
+html:not(.film-live) .home-film .film-stage{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+html:not(.film-live) .home-film .film-stage::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(1,11,19,.94),rgba(1,11,19,.7) 40%,transparent 75%),linear-gradient(0deg,var(--black),transparent 30%)}
+html:not(.film-live) .home-film .fcards{position:relative;z-index:2;width:100%;max-width:var(--max);padding:120px 24px 80px}
+html:not(.film-live) .home-film .fc:not(:first-child){display:none}
+@media (max-width:900px){
+  .film-live .home-film{height:850vh}
+  .film-live .film-skip{top:96px;right:16px;padding:8px 13px;font-size:13px}
+  html:not(.film-live) .home-film .film-stage{align-items:flex-end}
+  html:not(.film-live) .home-film .film-stage::before{background:linear-gradient(0deg,var(--black) 24%,rgba(1,11,19,.75) 42%,transparent 60%)}
+}
