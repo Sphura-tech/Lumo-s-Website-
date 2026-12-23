@@ -90,6 +90,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
           <p class="with-3d" data-i18n="fp.homep">See one home go from the first call to its own electricity. Scroll, or press play.</p>
           <p class="no-3d" data-i18n="hero.lead">We design, supply and install solar for homes, housing societies and industry across India, end to end, and stay with you long after the switch-on.</p>
           <div class="ctas"><a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a><button class="btn btn-line" type="button" data-film-play><span data-i18n="fp.play">Play the story</span></button></div>
+          <a class="calc-link" href="#calculator" data-i18n="calc.link">What's your roof's number? Work it out</a>
           <p class="fine" data-i18n="fp.note">This is an illustration, not a photo of a Lumo project. Your layout will depend on your roof.</p>
         </article>
         <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>1</b></span>
@@ -150,7 +151,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
           <div class="ctas"><a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a></div>
         </article>
       </div>
-      <a class="film-skip" href="#bill"><span data-i18n="fp.skip">Skip the story</span> <span aria-hidden="true">&darr;</span></a>
+      <a class="film-skip" href="#calculator"><span data-i18n="fp.skip">Skip the story</span> <span aria-hidden="true">&darr;</span></a>
       <div class="fbar">
         <button id="fplay" type="button" aria-label="Play or pause the story" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
         <button class="fseg" type="button"><i></i><b>1</b><span data-i18n="fp.s1">Call</span></button>
@@ -161,6 +162,29 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
         <button class="fseg" type="button"><i></i><b>6</b><span data-i18n="fp.s6">Switch-on</span></button>
         <button class="fseg" type="button"><i></i><b>7</b><span data-i18n="fp.s7">Support</span></button>
       </div>
+    </div>
+  </section>
+
+  <!-- ROOF NUMBER CALCULATOR (calc.js holds the calculation). Direct link: lumoenergy.in/#calculator -->
+  <section id="calculator">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 data-i18n="calc.h2">What's your roof's number?</h2>
+        <p class="lead" data-i18n="calc.lead">It's roughly how many kilowatts (kW) of solar your home needs. All it takes is one figure from your electricity bill.</p>
+      </div>
+      <form class="calc-card reveal" id="calc-form" data-state="empty" novalidate>
+        <div class="calc-ask">
+          <label for="calc-units"><span data-i18n="calc.units">Units you use in an average month</span>
+            <input id="calc-units" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="9" placeholder="360" aria-describedby="calc-tip"></label>
+          <p class="calc-tip" id="calc-tip" data-i18n="calc.tip">Look for "units consumed" on your bill. Pick an average month, because a summer bill makes the number too big. Even better, add up the last 12 months and divide by 12.</p>
+        </div>
+        <div class="calc-res">
+          <div class="calc-ring" aria-hidden="true"><span><b id="calc-num">?</b><small>kW</small></span></div>
+          <div class="calc-say" aria-live="polite"><p id="calc-out"></p><p id="calc-sum"></p></div>
+          <a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a>
+        </div>
+      </form>
+      <p class="fine" id="calc-basis"></p>
     </div>
   </section>
 
@@ -178,6 +202,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
       </div>
       <div class="ctas reveal"><a class="btn btn-rust" href="https://wa.me/919867261632?text=ROOF.%20My%20area%20is%20___.%20I%20own%20a%20home%20%2F%20I%27m%20in%20a%20society." target="_blank" rel="noopener"><span data-i18n="bill.btn">Send your bill on WhatsApp</span> <span class="arr">&rarr;</span></a> <a class="btn btn-line js-quote" href="#quote" data-i18n="q.btn">Get a free quotation</a></div>
       <p class="fine reveal" data-i18n="bill.how">WhatsApp opens with a message ready. Add your area, attach a photo of the bill and press send.</p>
+      <p class="fine reveal" data-i18n="bill.hours">We reply within 4 hours, Monday to Friday 8am to 9pm, and Saturday and Sunday 8am to 10pm.</p>
     </div>
   </section>
 
@@ -476,7 +501,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
       <div class="reveal">
         <span class="label" data-i18n="ct.label">Contact</span>
         <h2 data-i18n="ct.h2">Let's power what's next.</h2>
-        <p class="lead" data-i18n="ct.lead">Tell us about your home, site or project. Our team will get back to you within 4 hours.</p>
+        <p class="lead" data-i18n="ct.lead">Tell us about your home, site or project. Our team will get back to you within 4 hours, Monday to Friday 8am to 9pm, and Saturday and Sunday 8am to 10pm.</p>
         <!-- EDIT: replace the details below with your real contact information -->
         <ul class="info">
           <li><small data-i18n="ct.call">CALL</small><a href="tel:+919867261632">+91 98672 61632</a></li>
@@ -523,7 +548,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
         <a class="logo" href="#top" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="38 34 374 173" aria-hidden="true"><path d="M48.61 146.4V62.0H65.0V146.4ZM60.61 146.4V131.8H103.5V146.4Z M155.8 147.7Q145.8 147.7 138.1 143.3Q130.3 138.9 125.9 131.2Q121.42 123.5 121.42 113.8V62.0H137.77V114.2Q137.77 119.8 140.2 124.0Q142.5 128.1 146.6 130.3Q150.7 132.48 155.8 132.48Q160.99 132.48 165.0 130.3Q168.9 128.1 171.2 124.0Q173.56 119.9 173.56 114.4V62.0H189.94V113.9Q189.94 123.7 185.6 131.3Q181.2 138.9 173.5 143.3Q165.82 147.7 155.8 147.7Z M213.25 146.4V62.0H224.8L258.94 116.8H252.4L286.48 62.0H298.03V146.4H281.74V90.1L284.95 90.9L261.2 129.1H250.1L226.4 90.9L229.54 90.1V146.4Z" fill="#ffffff"/><circle cx="361.79" cy="104.22" r="37.41" fill="none" stroke="#ffffff" stroke-width="10.44"/><circle cx="361.79" cy="104.22" r="18.27" fill="#D2551C"/><text x="41.8" y="201.1" textLength="367.2" lengthAdjust="spacing" font-family="Michroma, sans-serif" font-size="29" fill="#a9b1b8">ENERGY</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphYjZhOGViMS1jZWE0LTQwOGEtOGM1NC0xZDgzMWFiNWJiZDcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOPz4grX1c4soFFytVIXn4wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0NmUyYzFhNS1hZmYzLTRhOTktYWJhMy1kNTAzODNmNjFlZDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo6dIHTJCmB5OOp2B6h0lqewAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggd+NYKl/iVq8ZZYUEU0FuRcAQZpzbC+rdHqOHkYg3gaWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOEEAH0JkzRPlyGZsR03fbkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJPwxStI/SqqaRQk1PdtyJK453JPmVH4s1dQIa+ieBQaZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSeoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFiNmE4ZWIxLWNlYTQtNDA4YS04YzU0LTFkODMxYWI1YmJkNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjIwMGQyMzY1LWI0MmUtNDZiZi1hNTIyLWRmNGUxNWI1ZTg3YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB341gqX+JWrxllhQRTQW5FwBBmnNsL6t0eo4eRiDeBpaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggEnI1CwyFIXPyBBZqdjnkySOoeXz9V1gmlKJ1Ho0DZSmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggPDFS2AtvrxDGACsmiQ1IOu3ZpMn+mjUOFei2j0TbtlZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBe0rY1DwyWq+xXRYm2mpaS19Mn7TROF2wMciN2/0FZEuWCjGAExlOzsoCLF8nSL9DRdXYOCs/vZuDMikVxIQUQ=</c2pa:manifest></metadata></svg></a>
         <p data-i18n="ft.tag">Solar, engineered to perform. Across India.</p>
       </div>
-      <div><h4 data-i18n="ft.explore">EXPLORE</h4><ul><li><a href="#residential" data-i18n="nav.res">Residential</a></li><li><a href="process.html" data-i18n="fl.h">Watch how it's installed</a></li><li><a href="#res-subsidy" data-i18n="ft.sub">Subsidy update</a></li><li><a href="#commercial" data-i18n="nav.ind">Commercial</a></li><li><a href="#mission" data-i18n="nav.mission">Mission</a></li><li><a href="#luminaries" data-i18n="nav.lum">Luminary Network</a></li><li><a href="#about" data-i18n="nav.about">About us</a></li></ul></div>
+      <div><h4 data-i18n="ft.explore">EXPLORE</h4><ul><li><a href="#residential" data-i18n="nav.res">Residential</a></li><li><a href="#calculator" data-i18n="calc.foot">Roof number calculator</a></li><li><a href="process.html" data-i18n="fl.h">Watch how it's installed</a></li><li><a href="#res-subsidy" data-i18n="ft.sub">Subsidy update</a></li><li><a href="#commercial" data-i18n="nav.ind">Commercial</a></li><li><a href="#mission" data-i18n="nav.mission">Mission</a></li><li><a href="#luminaries" data-i18n="nav.lum">Luminary Network</a></li><li><a href="#about" data-i18n="nav.about">About us</a></li></ul></div>
       <div><h4 data-i18n="loc.foot">SOLAR BY CITY</h4><ul><li><a href="solar-mumbai.html" data-i18n="loc.mum">Mumbai</a></li><li><a href="solar-navi-mumbai.html" data-i18n="loc.nmum">Navi Mumbai</a></li><li><a href="solar-pune.html" data-i18n="loc.pune">Pune</a></li><li><a href="solar-nashik.html" data-i18n="loc.nas">Nashik</a></li><li><a href="solar-maharashtra.html" data-i18n="loc.mah">Maharashtra guide</a></li><li><a href="solar-maharashtra-mr.html" lang="mr" hreflang="mr">मराठी माहिती</a></li></ul></div>
       <div><h4 data-i18n="ft.contact">CONTACT</h4><ul><li><a href="mailto:lumoenergy.sales@gmail.com">lumoenergy.sales@gmail.com</a></li><li><a href="#contact" data-i18n="ft.msg">Send a message</a></li><li class="social"><a href="https://www.instagram.com/lumoenergyindia/" rel="me">Instagram</a> <a href="https://www.youtube.com/@LumoEnergyIndia" rel="me">YouTube</a> <a href="https://x.com/lumoenergyindia" rel="me">X</a> <a href="https://www.linkedin.com/in/lumo-energy-ba088735a/" rel="me">LinkedIn</a></li></ul></div>
     </div>
@@ -591,7 +616,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
       <div class="q-done" id="q-done" hidden>
         <span class="label" data-i18n="q.label">Free quotation</span>
         <h3 data-i18n="q.doneh">Thank you! We have your details.</h3>
-        <p data-i18n="q.donep">Our team will study your roof and call you within 4 hours about your free quotation.</p>
+        <p data-i18n="q.donep">Our team will study your roof and call you within 4 hours about your free quotation, Monday to Friday 8am to 9pm, and Saturday and Sunday 8am to 10pm.</p>
         <button class="btn btn-line quote-close" type="button" data-i18n="q.close">Close</button>
       </div>
     </div>
@@ -622,6 +647,7 @@ if (doc.classList.contains('film-live')) {
   if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
 }
 </script>
+<script src="calc.js"></script>
 <script src="quote.js"></script>
 </body>
 </html>
