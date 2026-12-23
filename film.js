@@ -4,7 +4,7 @@
    Every moving part is placed from T, so scrolling back plays the story backwards.
    All surfaces (paint, cement, leaves, sky) are drawn by code here: no photos are loaded.
 
-   Lumo's sun ring carries the story: it shows the bills, the approvals and the subsidy,
+   Lumo's sun ring carries the story: it shows the bills, the approvals and a tick at the end,
    and at switch-on the sun settles inside it to make the "O" of the logo. */
 import * as THREE from 'three';
 
@@ -517,7 +517,7 @@ const oldMeter = wallBox(.42, .5, .16, 1.6, -1.35, M.dark), netMeter = wallBox(.
 
 /* ---------- Lumo's sun ring ---------- */
 const ringU = { arc: { value: new THREE.Vector3(1, 1, 1) }, amt: { value: 1 }, bars: { value: 0 }, scan: { value: -1 }, dot: { value: 0 }, dotY: { value: 0 }, white: { value: 0 }, sym: { value: 0 }, tick: { value: 0 }, map: { value: null }, tm: { value: 0 } };
-ringU.map.value = tex(256, 256, g => { g.fillStyle = '#fff'; g.font = '700 210px Mukta, sans-serif'; g.textAlign = 'center'; g.fillText('₹', 128, 200); });
+ringU.map.value = tex(256, 256, g => { g.strokeStyle = '#fff'; g.lineWidth = 30; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(58, 134); g.lineTo(108, 184); g.lineTo(200, 78); g.stroke(); });
 const RR = 21;                                                     // radius of the ring in metres
 const ring = new THREE.Mesh(new THREE.PlaneGeometry(RR * 4, RR * 4), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: ringU,
   vertexShader: 'varying vec2 p; void main(){ p=position.xy/21.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',

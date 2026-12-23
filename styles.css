@@ -630,3 +630,9 @@ footer .social a{margin-right:14px;display:inline-block}
 @media (min-width:901px){.foot{grid-template-columns:1.4fr 1fr 1fr 1fr}}
 @media (max-width:900px){.guide{padding-top:120px}.g-cards{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.g-cards{grid-template-columns:1fr}.g-nums{grid-template-columns:1fr;gap:16px}}
+
+/* "Send your bill on WhatsApp" offer, just after the opening */
+#bill{padding:72px 0 60px}
+#bill .head{margin-bottom:36px}
+#bill .extras{margin:0 0 32px}
+@media (max-width:600px){#bill{padding-top:48px}#bill .head{gap:18px}}

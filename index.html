@@ -63,7 +63,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
       <canvas aria-hidden="true"></canvas>
       <div class="flabels" aria-hidden="true">
         <span class="flat" data-a="1.6" data-b="2" data-ring="0" data-r="0"><b data-i18n="fp.r0">One year of electricity bills</b></span>
-        <span data-a="4.44" data-b="4.98" data-ring="0.1667"><b data-i18n="fp.r1">Registered on the national portal</b></span>
+        <span data-a="4.44" data-b="4.98" data-ring="0.1667"><b data-i18n="fp.r1">Application sent</b></span>
         <span data-a="4.62" data-b="4.98" data-ring="0.5"><b data-i18n="fp.r2">Feasibility check</b></span>
         <span data-a="4.72" data-b="4.98" data-ring="0.8333"><b data-i18n="fp.r3">DISCOM approval</b></span>
         <span data-a="2.4" data-b="3" data-at="0,14.4,3"><b data-i18n="fp.l1">Sun path checked for shade</b></span>
@@ -98,15 +98,15 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
         </article>
         <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>2</b></span>
           <h2 data-i18n="proc.s2h">Home survey</h2>
-          <p data-i18n="proc.s2p">An engineer visits to check your roof, shading, structure and wiring.</p>
+          <p data-i18n="proc.s2p">An engineer visits to check your roof, shading, structure and wiring. Free in Mumbai, Navi Mumbai, Pune and Nashik.</p>
         </article>
         <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>3</b></span>
           <h2 data-i18n="proc.s3h">Design &amp; clear quote</h2>
-          <p data-i18n="proc.s3p">A custom layout, expected generation and one itemised price, with the subsidy shown separately.</p>
+          <p data-i18n="proc.s3p">A custom layout, expected generation and one itemised price.</p>
         </article>
         <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>4</b></span>
-          <h2 data-i18n="proc.s4h">Subsidy registration &amp; approvals</h2>
-          <p data-i18n="proc.s4p">We register you on the national portal and get your DISCOM's approval to install.</p>
+          <h2 data-i18n="proc.s4h">Applications &amp; approvals</h2>
+          <p data-i18n="proc.s4p">We apply to your electricity company (DISCOM) and get its approval to install.</p>
         </article>
         <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>5</b><span data-i18n="fp.inst">Installation</span><em>1 / 8</em></span>
           <h2 data-i18n="fp.ah">Clear and mark the roof</h2>
@@ -145,12 +145,12 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
           <p data-i18n="proc.s6p">We arrange the net meter and DISCOM inspection, then switch your system on and show you how it works.</p>
         </article>
         <article class="fc"><span class="fnum"><span data-i18n="fp.step">Step</span><b>7</b></span>
-          <h2 data-i18n="proc.s7h">Subsidy credited &amp; ongoing support</h2>
-          <p data-i18n="proc.s7p">We follow up until the subsidy reaches your bank account, and we're a call away whenever you need us.</p>
+          <h2 data-i18n="proc.s7h">Ongoing support</h2>
+          <p data-i18n="proc.s7p">Once your system is running, we're a call away whenever you need us.</p>
           <div class="ctas"><a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a></div>
         </article>
       </div>
-      <a class="film-skip" href="#residential"><span data-i18n="fp.skip">Skip the story</span> <span aria-hidden="true">&darr;</span></a>
+      <a class="film-skip" href="#bill"><span data-i18n="fp.skip">Skip the story</span> <span aria-hidden="true">&darr;</span></a>
       <div class="fbar">
         <button id="fplay" type="button" aria-label="Play or pause the story" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
         <button class="fseg" type="button"><i></i><b>1</b><span data-i18n="fp.s1">Call</span></button>
@@ -159,8 +159,25 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
         <button class="fseg" type="button"><i></i><b>4</b><span data-i18n="fp.s4">Approvals</span></button>
         <button class="fseg" type="button"><i></i><b>5</b><span data-i18n="fp.s5">Installation</span></button>
         <button class="fseg" type="button"><i></i><b>6</b><span data-i18n="fp.s6">Switch-on</span></button>
-        <button class="fseg" type="button"><i></i><b>7</b><span data-i18n="fp.s7">Subsidy</span></button>
+        <button class="fseg" type="button"><i></i><b>7</b><span data-i18n="fp.s7">Support</span></button>
       </div>
+    </div>
+  </section>
+
+  <!-- BILL ON WHATSAPP. The words after text= are the message that opens in WhatsApp. -->
+  <section id="bill">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 data-i18n="bill.h2">Send your bill. Get a free estimate.</h2>
+        <p class="lead" data-i18n="bill.lead">Send us a photo of your latest electricity bill on WhatsApp. We'll reply within 4 hours and take you through your estimate on a 15-minute call.</p>
+      </div>
+      <div class="extras reveal">
+        <div><b data-i18n="bill.homeh">Your own home</b><p data-i18n="bill.homep">Send your latest bill. We'll tell you roughly what size of system your home needs.</p></div>
+        <div><b data-i18n="bill.soch">Housing societies</b><p data-i18n="bill.socp">Send the common bill for lifts, pumps and lights. We'll prepare a one-page summary for your committee.</p></div>
+        <div><b data-i18n="bill.surh">Then a free survey</b><p data-i18n="bill.surp">If you want to go ahead, we visit homes in Mumbai, Navi Mumbai, Pune and Nashik.</p></div>
+      </div>
+      <div class="ctas reveal"><a class="btn btn-rust" href="https://wa.me/919867261632?text=ROOF.%20My%20area%20is%20___.%20I%20own%20a%20home%20%2F%20I%27m%20in%20a%20society." target="_blank" rel="noopener"><span data-i18n="bill.btn">Send your bill on WhatsApp</span> <span class="arr">&rarr;</span></a> <a class="btn btn-line js-quote" href="#quote" data-i18n="q.btn">Get a free quotation</a></div>
+      <p class="fine reveal" data-i18n="bill.how">WhatsApp opens with a message ready. Add your area, attach a photo of the bill and press send.</p>
     </div>
   </section>
 
@@ -169,19 +186,19 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
     <div class="wrap">
       <div class="head reveal">
         <div><span class="label" data-i18n="res.label">Residential</span><h2 data-i18n="res.h2">Rooftop solar for your home.</h2></div>
-        <p class="lead" data-i18n="res.lead">Lower electricity bills, power from your own roof, and one team that handles everything from the first visit to the subsidy in your bank account.</p>
+        <p class="lead" data-i18n="res.lead">Lower electricity bills, power from your own roof, and one team that handles everything from the first visit to the switch-on and the support after it.</p>
       </div>
       <div class="tech reveal stagger">
         <div class="t"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-5h6v5"/></svg><h3 data-i18n="res.c1h">Independent homes</h3><p data-i18n="res.c1p">A system sized to your roof and your monthly bill, designed to pay for itself.</p></div>
         <div class="t"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><h3 data-i18n="res.c2h">Housing societies</h3><p data-i18n="res.c2p">Solar for common areas, lifts, pumps and lighting, cutting the society's shared bills.</p></div>
         <div class="t"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M10 2h4"/><path d="M12 8.5l-2 4h4l-2 4"/></svg><h3 data-i18n="res.c3h">On-grid or with backup</h3><p data-i18n="res.c3p">Grid-connected with net metering, or a hybrid system with battery backup for power cuts.</p></div>
-        <div class="t"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg><h3 data-i18n="res.c4h">Subsidy handled</h3><p data-i18n="res.c4p">We guide you through the PM Surya Ghar subsidy and every approval, start to finish.</p></div>
+        <div class="t"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg><h3 data-i18n="res.c4h">Approvals handled</h3><p data-i18n="res.c4p">We take care of the electricity company's approvals, the inspection and the net meter, start to finish.</p></div>
       </div>
 
       <!-- Residential sub-pages -->
       <div class="subnav reveal" role="tablist" aria-label="Residential">
         <button type="button" role="tab" id="tab-process" aria-controls="res-process" aria-selected="true" data-i18n="res.tab1">Lumo's process</button>
-        <button type="button" role="tab" id="tab-subsidy" aria-controls="res-subsidy" aria-selected="false" tabindex="-1" data-i18n="res.tab2">Subsidies &amp; how we help</button>
+        <button type="button" role="tab" id="tab-subsidy" aria-controls="res-subsidy" aria-selected="false" tabindex="-1" data-i18n="res.tab2">Subsidy update</button>
         <i aria-hidden="true"></i>
       </div>
       <div class="panels">
@@ -197,41 +214,26 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
           </a>
           <ol class="flow">
             <li><span>01</span><div><b data-i18n="proc.s1h">Free call &amp; bill review</b><p data-i18n="proc.s1p">Share a recent electricity bill. We estimate the right system size and what you could save.</p></div></li>
-            <li><span>02</span><div><b data-i18n="proc.s2h">Home survey</b><p data-i18n="proc.s2p">An engineer visits to check your roof, shading, structure and wiring.</p></div></li>
-            <li><span>03</span><div><b data-i18n="proc.s3h">Design &amp; clear quote</b><p data-i18n="proc.s3p">A custom layout, expected generation and one itemised price, with the subsidy shown separately.</p></div></li>
-            <li><span>04</span><div><b data-i18n="proc.s4h">Subsidy registration &amp; approvals</b><p data-i18n="proc.s4p">We register you on the national portal and get your DISCOM's approval to install.</p></div></li>
+            <li><span>02</span><div><b data-i18n="proc.s2h">Home survey</b><p data-i18n="proc.s2p">An engineer visits to check your roof, shading, structure and wiring. Free in Mumbai, Navi Mumbai, Pune and Nashik.</p></div></li>
+            <li><span>03</span><div><b data-i18n="proc.s3h">Design &amp; clear quote</b><p data-i18n="proc.s3p">A custom layout, expected generation and one itemised price.</p></div></li>
+            <li><span>04</span><div><b data-i18n="proc.s4h">Applications &amp; approvals</b><p data-i18n="proc.s4p">We apply to your electricity company (DISCOM) and get its approval to install.</p></div></li>
             <li><span>05</span><div><b data-i18n="proc.s5h">Installation by certified Luminaries</b><p data-i18n="proc.s5p">Lumo-certified installers fit your system, usually within a few days, and leave your home clean.</p></div></li>
             <li><span>06</span><div><b data-i18n="proc.s6h">Net meter, inspection &amp; switch-on</b><p data-i18n="proc.s6p">We arrange the net meter and DISCOM inspection, then switch your system on and show you how it works.</p></div></li>
-            <li><span>07</span><div><b data-i18n="proc.s7h">Subsidy credited &amp; ongoing support</b><p data-i18n="proc.s7p">We follow up until the subsidy reaches your bank account, and we're a call away whenever you need us.</p></div></li>
+            <li><span>07</span><div><b data-i18n="proc.s7h">Ongoing support</b><p data-i18n="proc.s7p">Once your system is running, we're a call away whenever you need us.</p></div></li>
           </ol>
         </div>
 
         <div class="panel" id="res-subsidy" role="tabpanel" aria-labelledby="tab-subsidy" hidden>
           <div class="panel-head">
-            <h3 data-i18n="sub.h">Government subsidies for home solar.</h3>
-            <p data-i18n="sub.p">Under the central government's PM Surya Ghar: Muft Bijli Yojana, homes get money back on rooftop solar, paid straight into your bank account.</p>
-          </div>
-          <div class="amounts">
-            <div class="amt"><small data-i18n="sub.a1s">First 2 kW</small><b>&#8377;30,000</b><p data-i18n="sub.a1p">per kW</p></div>
-            <div class="amt"><small data-i18n="sub.a2s">3rd kW</small><b>&#8377;18,000</b><p data-i18n="sub.a2p">for the additional kW</p></div>
-            <div class="amt hi"><small data-i18n="sub.a3s">Maximum per home</small><b>&#8377;78,000</b><p data-i18n="sub.a3p">for systems of 3 kW and above</p></div>
-            <div class="amt"><small data-i18n="sub.a4s">Housing societies</small><b>&#8377;18,000</b><p data-i18n="sub.a4p">per kW for common areas, up to 500 kW</p></div>
+            <h3 data-i18n="sub.h">The central subsidy is paused for new applicants.</h3>
+            <p data-i18n="sub.p">The government stopped taking new PM Surya Ghar applications around 18 December 2026, when the scheme reached its target of one crore homes. No reopening date has been announced.</p>
           </div>
           <div class="extras">
-            <div><b data-i18n="sub.e1h">Low-interest loans</b><p data-i18n="sub.e1p">Collateral-free bank loans are available for home systems up to 3 kW. We help you apply.</p></div>
-            <div><b data-i18n="sub.e2h">Net metering</b><p data-i18n="sub.e2p">Extra power your roof makes goes to the grid and is adjusted against your bill.</p></div>
-            <div><b data-i18n="sub.e3h">Maharashtra SMART scheme</b><p data-i18n="sub.e3p">Eligible low-income homes using under 100 units a month can get extra state support on top of the central subsidy.</p></div>
+            <div><b data-i18n="sub.e1h">Planning solar now</b><p data-i18n="sub.e1p">Look at the full price first, without a subsidy. That is how we show it in your quotation.</p></div>
+            <div><b data-i18n="sub.e2h">Net metering is separate</b><p data-i18n="sub.e2p">It is not part of the subsidy. Extra power your roof makes goes to the grid and is adjusted against your bill.</p></div>
+            <div><b data-i18n="sub.e3h">Already applied?</b><p data-i18n="sub.e3p">Active applications are reported to be moving ahead, but stalled ones are being removed. Check yours on pmsuryaghar.gov.in.</p></div>
           </div>
-          <p class="sub-title" data-i18n="sub.howh">How Lumo helps you get it</p>
-          <ol class="flow">
-            <li><span>01</span><div><b data-i18n="sub.s1h">Check your eligibility</b><p data-i18n="sub.s1p">We confirm which subsidies you qualify for and how much you'll get back.</p></div></li>
-            <li><span>02</span><div><b data-i18n="sub.s2h">Register on the national portal</b><p data-i18n="sub.s2p">We fill in your application on pmsuryaghar.gov.in with you, using your electricity bill details.</p></div></li>
-            <li><span>03</span><div><b data-i18n="sub.s3h">DISCOM approval</b><p data-i18n="sub.s3p">We follow up with your electricity company until the feasibility approval comes through.</p></div></li>
-            <li><span>04</span><div><b data-i18n="sub.s4h">Install with made-in-India panels</b><p data-i18n="sub.s4p">The subsidy requires domestically made (DCR) solar panels. We supply them and keep the proof.</p></div></li>
-            <li><span>05</span><div><b data-i18n="sub.s5h">Net meter &amp; inspection</b><p data-i18n="sub.s5p">We arrange the net meter and the DISCOM inspection, and upload the installation details.</p></div></li>
-            <li><span>06</span><div><b data-i18n="sub.s6h">Money in your account</b><p data-i18n="sub.s6p">After commissioning, you add your bank details and the subsidy is paid directly to you. We track it until it arrives.</p></div></li>
-          </ol>
-          <p class="fine" data-i18n="sub.fine">Subsidy amounts are set by the government and can change. Figures shown are for general category states as published under PM Surya Ghar. Check the latest on pmsuryaghar.gov.in or ask us.</p>
+          <p class="fine" data-i18n="sub.fine">Checked on 23 December 2026. The government can change this at any time. New dates will be published on pmsuryaghar.gov.in.</p>
         </div>
       </div>
       <div class="ctas"><a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a> <a class="btn btn-line" href="#contact" data-i18n="res.cta">Book a free home survey</a></div>
@@ -461,7 +463,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
         <div>
           <span class="label" data-i18n="cta.label">Free site survey</span>
           <h2 style="margin-top:22px" data-i18n="cta.h2">Thinking about solar?</h2>
-          <p data-i18n="cta.p">Our engineers will visit your home or site, check what's possible and give you a clear proposal, free.</p>
+          <p data-i18n="cta.p">Our engineers visit homes and sites in Mumbai, Navi Mumbai, Pune and Nashik, check what's possible and give you a clear proposal, free.</p>
         </div>
         <div class="ctas"><a class="btn btn-black js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a> <a class="btn btn-line" href="#contact" data-i18n="cta.btn">Book a survey</a></div>
       </div>
@@ -474,7 +476,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
       <div class="reveal">
         <span class="label" data-i18n="ct.label">Contact</span>
         <h2 data-i18n="ct.h2">Let's power what's next.</h2>
-        <p class="lead" data-i18n="ct.lead">Tell us about your home, site or project. Our team will get back to you within one working day.</p>
+        <p class="lead" data-i18n="ct.lead">Tell us about your home, site or project. Our team will get back to you within 4 hours.</p>
         <!-- EDIT: replace the details below with your real contact information -->
         <ul class="info">
           <li><small data-i18n="ct.call">CALL</small><a href="tel:+919867261632">+91 98672 61632</a></li>
@@ -500,7 +502,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
           <select name="interest">
             <option value="Solar for my home" data-i18n="f.i1">Solar for my home</option>
             <option value="Solar for my housing society" data-i18n="f.i2">Solar for my housing society</option>
-            <option value="Help with solar subsidy" data-i18n="f.i3">Help with my solar subsidy</option>
+            <option value="Question about solar subsidy" data-i18n="f.i3">A question about the solar subsidy</option>
             <option value="Commercial solar" data-i18n="f.i4">Solar for my business or factory</option>
             <option value="O&M" data-i18n="f.i5">Operations &amp; maintenance (O&amp;M)</option>
             <option value="Investing in Lumo" data-i18n="f.i6">Investing in Lumo</option>
@@ -521,7 +523,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
         <a class="logo" href="#top" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="38 34 374 173" aria-hidden="true"><path d="M48.61 146.4V62.0H65.0V146.4ZM60.61 146.4V131.8H103.5V146.4Z M155.8 147.7Q145.8 147.7 138.1 143.3Q130.3 138.9 125.9 131.2Q121.42 123.5 121.42 113.8V62.0H137.77V114.2Q137.77 119.8 140.2 124.0Q142.5 128.1 146.6 130.3Q150.7 132.48 155.8 132.48Q160.99 132.48 165.0 130.3Q168.9 128.1 171.2 124.0Q173.56 119.9 173.56 114.4V62.0H189.94V113.9Q189.94 123.7 185.6 131.3Q181.2 138.9 173.5 143.3Q165.82 147.7 155.8 147.7Z M213.25 146.4V62.0H224.8L258.94 116.8H252.4L286.48 62.0H298.03V146.4H281.74V90.1L284.95 90.9L261.2 129.1H250.1L226.4 90.9L229.54 90.1V146.4Z" fill="#ffffff"/><circle cx="361.79" cy="104.22" r="37.41" fill="none" stroke="#ffffff" stroke-width="10.44"/><circle cx="361.79" cy="104.22" r="18.27" fill="#D2551C"/><text x="41.8" y="201.1" textLength="367.2" lengthAdjust="spacing" font-family="Michroma, sans-serif" font-size="29" fill="#a9b1b8">ENERGY</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphYjZhOGViMS1jZWE0LTQwOGEtOGM1NC0xZDgzMWFiNWJiZDcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOPz4grX1c4soFFytVIXn4wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0NmUyYzFhNS1hZmYzLTRhOTktYWJhMy1kNTAzODNmNjFlZDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo6dIHTJCmB5OOp2B6h0lqewAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggd+NYKl/iVq8ZZYUEU0FuRcAQZpzbC+rdHqOHkYg3gaWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOEEAH0JkzRPlyGZsR03fbkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJPwxStI/SqqaRQk1PdtyJK453JPmVH4s1dQIa+ieBQaZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSeoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFiNmE4ZWIxLWNlYTQtNDA4YS04YzU0LTFkODMxYWI1YmJkNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjIwMGQyMzY1LWI0MmUtNDZiZi1hNTIyLWRmNGUxNWI1ZTg3YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB341gqX+JWrxllhQRTQW5FwBBmnNsL6t0eo4eRiDeBpaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggEnI1CwyFIXPyBBZqdjnkySOoeXz9V1gmlKJ1Ho0DZSmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggPDFS2AtvrxDGACsmiQ1IOu3ZpMn+mjUOFei2j0TbtlZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBe0rY1DwyWq+xXRYm2mpaS19Mn7TROF2wMciN2/0FZEuWCjGAExlOzsoCLF8nSL9DRdXYOCs/vZuDMikVxIQUQ=</c2pa:manifest></metadata></svg></a>
         <p data-i18n="ft.tag">Solar, engineered to perform. Across India.</p>
       </div>
-      <div><h4 data-i18n="ft.explore">EXPLORE</h4><ul><li><a href="#residential" data-i18n="nav.res">Residential</a></li><li><a href="process.html" data-i18n="fl.h">Watch how it's installed</a></li><li><a href="#res-subsidy" data-i18n="ft.sub">Solar subsidies</a></li><li><a href="#commercial" data-i18n="nav.ind">Commercial</a></li><li><a href="#mission" data-i18n="nav.mission">Mission</a></li><li><a href="#luminaries" data-i18n="nav.lum">Luminary Network</a></li><li><a href="#about" data-i18n="nav.about">About us</a></li></ul></div>
+      <div><h4 data-i18n="ft.explore">EXPLORE</h4><ul><li><a href="#residential" data-i18n="nav.res">Residential</a></li><li><a href="process.html" data-i18n="fl.h">Watch how it's installed</a></li><li><a href="#res-subsidy" data-i18n="ft.sub">Subsidy update</a></li><li><a href="#commercial" data-i18n="nav.ind">Commercial</a></li><li><a href="#mission" data-i18n="nav.mission">Mission</a></li><li><a href="#luminaries" data-i18n="nav.lum">Luminary Network</a></li><li><a href="#about" data-i18n="nav.about">About us</a></li></ul></div>
       <div><h4 data-i18n="loc.foot">SOLAR BY CITY</h4><ul><li><a href="solar-mumbai.html" data-i18n="loc.mum">Mumbai</a></li><li><a href="solar-navi-mumbai.html" data-i18n="loc.nmum">Navi Mumbai</a></li><li><a href="solar-pune.html" data-i18n="loc.pune">Pune</a></li><li><a href="solar-nashik.html" data-i18n="loc.nas">Nashik</a></li><li><a href="solar-maharashtra.html" data-i18n="loc.mah">Maharashtra guide</a></li><li><a href="solar-maharashtra-mr.html" lang="mr" hreflang="mr">मराठी माहिती</a></li></ul></div>
       <div><h4 data-i18n="ft.contact">CONTACT</h4><ul><li><a href="mailto:lumoenergy.sales@gmail.com">lumoenergy.sales@gmail.com</a></li><li><a href="#contact" data-i18n="ft.msg">Send a message</a></li><li class="social"><a href="https://www.instagram.com/lumoenergyindia/" rel="me">Instagram</a> <a href="https://www.youtube.com/@LumoEnergyIndia" rel="me">YouTube</a> <a href="https://x.com/lumoenergyindia" rel="me">X</a> <a href="https://www.linkedin.com/in/lumo-energy-ba088735a/" rel="me">LinkedIn</a></li></ul></div>
     </div>
@@ -589,7 +591,7 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
       <div class="q-done" id="q-done" hidden>
         <span class="label" data-i18n="q.label">Free quotation</span>
         <h3 data-i18n="q.doneh">Thank you! We have your details.</h3>
-        <p data-i18n="q.donep">Our team will study your roof and call you within one working day with a free quotation.</p>
+        <p data-i18n="q.donep">Our team will study your roof and call you within 4 hours about your free quotation.</p>
         <button class="btn btn-line quote-close" type="button" data-i18n="q.close">Close</button>
       </div>
     </div>
