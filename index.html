@@ -170,21 +170,70 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
     <div class="wrap">
       <div class="head reveal">
         <h2 data-i18n="calc.h2">What's your roof's number?</h2>
-        <p class="lead" data-i18n="calc.lead">It's roughly how many kilowatts (kW) of solar your home needs. All it takes is one figure from your electricity bill.</p>
+        <p class="lead" data-i18n="calc.lead">It's roughly how many kilowatts (kW) of solar your home needs. Type one figure from your bill to see the size, the savings and the roof space. No name or phone number needed.</p>
       </div>
       <form class="calc-card reveal" id="calc-form" data-state="empty" novalidate>
         <div class="calc-ask">
-          <label for="calc-units"><span data-i18n="calc.units">Units you use in an average month</span>
-            <input id="calc-units" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="9" placeholder="360" aria-describedby="calc-tip"></label>
-          <p class="calc-tip" id="calc-tip" data-i18n="calc.tip">Look for "units consumed" on your bill. Pick an average month, because a summer bill makes the number too big. Even better, add up the last 12 months and divide by 12.</p>
+          <div class="calc-mode" role="radiogroup" aria-label="Units or rupees">
+            <label><input type="radio" name="calc-mode" value="units" checked><span data-i18n="calc.byunits">I know my units</span></label>
+            <label><input type="radio" name="calc-mode" value="bill"><span data-i18n="calc.bybill">I know my bill in ₹</span></label>
+          </div>
+          <label for="calc-units"><span id="calc-label">Units you use in an average month</span>
+            <input id="calc-units" class="calc-in" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="9" placeholder="360" aria-describedby="calc-tip"></label>
+          <div class="calc-where">
+            <label for="calc-city"><span data-i18n="calc.city">Your city</span>
+              <select id="calc-city">
+                <option value="mumbai" data-i18n="calc.mumbai">Mumbai</option>
+                <option value="navi" data-i18n="calc.navi">Navi Mumbai</option>
+                <option value="pune" data-i18n="calc.pune">Pune</option>
+                <option value="nashik" data-i18n="calc.nashik">Nashik</option>
+                <option value="other" data-i18n="calc.other">Elsewhere in Maharashtra</option>
+              </select></label>
+            <label for="calc-co"><span data-i18n="calc.co">Electricity company</span>
+              <select id="calc-co"></select></label>
+          </div>
+          <p class="calc-tip" id="calc-tip"></p>
         </div>
         <div class="calc-res">
           <div class="calc-ring" aria-hidden="true"><span><b id="calc-num">?</b><small>kW</small></span></div>
           <div class="calc-say" aria-live="polite"><p id="calc-out"></p><p id="calc-sum"></p></div>
-          <a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a>
+        </div>
+        <p class="calc-big" id="calc-big" hidden></p>
+        <div class="calc-more" id="calc-more" hidden>
+          <div class="calc-size">
+            <label for="calc-size"><span data-i18n="calc.size">Try a bigger or smaller system</span> <output id="calc-size-out" for="calc-size"></output></label>
+            <input id="calc-size" type="range" min="1" max="10" step="0.5" value="3">
+          </div>
+          <div class="calc-bills">
+            <h3 data-i18n="calc.bills">Your monthly bill, averaged over a year</h3>
+            <div class="calc-row"><span data-i18n="calc.before">Now</span><i><em style="width:100%"></em></i><b id="calc-before"></b></div>
+            <div class="calc-row sun"><span data-i18n="calc.after">With solar</span><i><em id="calc-bar"></em></i><b id="calc-after"></b></div>
+            <p class="calc-tip" id="calc-note"></p>
+          </div>
+          <dl class="calc-tiles">
+            <div class="hi"><dt data-i18n="calc.t1">You could save</dt><dd id="calc-save"></dd><dd id="calc-save-n"></dd></div>
+            <div><dt data-i18n="calc.t2">Typical market price</dt><dd id="calc-price"></dd><dd id="calc-price-n"></dd></div>
+            <div id="calc-pay-box"><dt data-i18n="calc.t3">Pays for itself in</dt><dd id="calc-pay"></dd><dd id="calc-pay-n"></dd></div>
+            <div><dt data-i18n="calc.t4">Your roof needs</dt><dd id="calc-roof"></dd><dd id="calc-roof-n"></dd></div>
+            <div><dt data-i18n="calc.t5">Your panels make</dt><dd id="calc-made"></dd><dd id="calc-made-n"></dd></div>
+          </dl>
+        </div>
+        <div class="calc-go">
+          <a class="btn btn-rust" id="calc-wa" href="https://wa.me/919867261632?text=ROOF.%20My%20area%20is%20___.%20I%20own%20a%20home%20%2F%20I%27m%20in%20a%20society." target="_blank" rel="noopener"><span data-i18n="calc.wa">Send this with my bill on WhatsApp</span> <span class="arr">&rarr;</span></a>
+          <a class="btn btn-line js-quote" href="#quote" data-i18n="q.btn">Get a free quotation</a>
         </div>
       </form>
-      <p class="fine" id="calc-basis"></p>
+      <details class="calc-how">
+        <summary data-i18n="calc.how">How we work this out</summary>
+        <ul>
+          <li data-i18n="calc.h1">Size: over a year, 1 kW of panels in Maharashtra makes about 120 units a month on average, more in summer and less in the monsoon. So we divide your monthly units by 120.</li>
+          <li data-i18n="calc.h2b">Units made in each city: PVGIS, the European Commission's free solar calculator, for an unshaded, south-facing roof.</li>
+          <li data-i18n="calc.h3">Bills: home rates for April 2026 to March 2027 set by the state regulator, MERC, for a single-phase connection, with 16% electricity duty. The monthly fuel adjustment charge and the small tax on sale are left out, so your real bill can be a little higher.</li>
+          <li data-i18n="calc.h4">Savings: we assume net metering, where extra units from sunny months are set against later months in the same year. Rates and rules can change.</li>
+          <li data-i18n="calc.h5">Price: ₹50,000 to ₹75,000 per kW, from published price guides for Maharashtra in December 2026. It is not Lumo's price. No subsidy, loan interest or upkeep is included.</li>
+          <li data-i18n="calc.h6">Roof: about 55 sq ft for each 550 W panel, including gaps. This is a first estimate. Shade, direction and roof space can change it, so we confirm everything on a site visit.</li>
+        </ul>
+      </details>
     </div>
   </section>
 
