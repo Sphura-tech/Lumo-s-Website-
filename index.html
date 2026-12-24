@@ -170,21 +170,152 @@ if(window.WebGL2RenderingContext&&gpu()&&!(navigator.connection&&navigator.conne
     <div class="wrap">
       <div class="head reveal">
         <h2 data-i18n="calc.h2">What's your roof's number?</h2>
-        <p class="lead" data-i18n="calc.lead">It's roughly how many kilowatts (kW) of solar your home needs. All it takes is one figure from your electricity bill.</p>
+        <p class="lead" data-i18n="calc.lead">It's roughly how many kilowatts (kW) of solar your home needs. Type one figure from your bill to see the size, savings, payback and loan cost, then save it as a proposal. No name or phone number needed.</p>
       </div>
       <form class="calc-card reveal" id="calc-form" data-state="empty" novalidate>
         <div class="calc-ask">
-          <label for="calc-units"><span data-i18n="calc.units">Units you use in an average month</span>
-            <input id="calc-units" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="9" placeholder="360" aria-describedby="calc-tip"></label>
-          <p class="calc-tip" id="calc-tip" data-i18n="calc.tip">Look for "units consumed" on your bill. Pick an average month, because a summer bill makes the number too big. Even better, add up the last 12 months and divide by 12.</p>
+          <div class="calc-mode" role="radiogroup" aria-label="Units or rupees">
+            <label><input type="radio" name="calc-mode" value="units" checked><span data-i18n="calc.byunits">I know my units</span></label>
+            <label><input type="radio" name="calc-mode" value="bill"><span data-i18n="calc.bybill">I know my bill in ₹</span></label>
+          </div>
+          <label for="calc-units"><span id="calc-label">Units you use in an average month</span>
+            <input id="calc-units" class="calc-in" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="9" placeholder="360" aria-describedby="calc-tip"></label>
+          <div class="calc-where">
+            <label for="calc-city"><span data-i18n="calc.city">Your city</span>
+              <select id="calc-city">
+                <option value="mumbai" data-i18n="calc.mumbai">Mumbai</option>
+                <option value="navi" data-i18n="calc.navi">Navi Mumbai</option>
+                <option value="pune" data-i18n="calc.pune">Pune</option>
+                <option value="nashik" data-i18n="calc.nashik">Nashik</option>
+                <option value="other" data-i18n="calc.other">Elsewhere in Maharashtra</option>
+              </select></label>
+            <label for="calc-co"><span data-i18n="calc.co">Electricity company</span>
+              <select id="calc-co"></select></label>
+          </div>
+          <p class="calc-tip" id="calc-tip"></p>
+          <details class="calc-extra">
+            <summary data-i18n="calc.exact">Make it more exact</summary>
+            <p class="calc-tip" data-i18n="calc.monthsh">Units used in each month. Many bills print the last 12 months.</p>
+            <div class="calc-months" id="calc-months"><label for="calc-m1"><i></i><input id="calc-m1" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m1">Jan</span></label><label for="calc-m2"><i></i><input id="calc-m2" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m2">Feb</span></label><label for="calc-m3"><i></i><input id="calc-m3" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m3">Mar</span></label><label for="calc-m4"><i></i><input id="calc-m4" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m4">Apr</span></label><label for="calc-m5"><i></i><input id="calc-m5" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m5">May</span></label><label for="calc-m6"><i></i><input id="calc-m6" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m6">Jun</span></label><label for="calc-m7"><i></i><input id="calc-m7" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m7">Jul</span></label><label for="calc-m8"><i></i><input id="calc-m8" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m8">Aug</span></label><label for="calc-m9"><i></i><input id="calc-m9" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m9">Sep</span></label><label for="calc-m10"><i></i><input id="calc-m10" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m10">Oct</span></label><label for="calc-m11"><i></i><input id="calc-m11" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m11">Nov</span></label><label for="calc-m12"><i></i><input id="calc-m12" type="text" inputmode="numeric" autocomplete="off" maxlength="6"><span data-i18n="calc.m12">Dec</span></label></div>
+            <p class="calc-tip" id="calc-avg" aria-live="polite" hidden></p>
+            <label for="calc-space"><span data-i18n="calc.space">Open, unshaded roof space in sq ft</span>
+              <input id="calc-space" type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="400"></label>
+          </details>
         </div>
         <div class="calc-res">
           <div class="calc-ring" aria-hidden="true"><span><b id="calc-num">?</b><small>kW</small></span></div>
           <div class="calc-say" aria-live="polite"><p id="calc-out"></p><p id="calc-sum"></p></div>
-          <a class="btn btn-rust js-quote" href="#quote"><span data-i18n="q.btn">Get a free quotation</span> <span class="arr">&rarr;</span></a>
+        </div>
+        <p class="calc-big" id="calc-big" hidden></p>
+        <div class="calc-more" id="calc-more" hidden>
+          <div class="calc-size">
+            <label for="calc-size"><span data-i18n="calc.size">Try a bigger or smaller system</span> <output id="calc-size-out" for="calc-size"></output></label>
+            <input id="calc-size" type="range" min="1" max="10" step="0.5" value="3">
+            <p class="calc-tip" id="calc-fit" hidden></p>
+          </div>
+          <div class="calc-bills">
+            <h3 data-i18n="calc.bills">Your monthly bill, averaged over a year</h3>
+            <div class="calc-row"><span data-i18n="calc.before">Now</span><i><em style="width:100%"></em></i><b id="calc-before"></b></div>
+            <div class="calc-row sun"><span data-i18n="calc.after">With solar</span><i><em id="calc-bar"></em></i><b id="calc-after"></b></div>
+            <p class="calc-tip" id="calc-note"></p>
+          </div>
+          <dl class="calc-tiles">
+            <div class="hi"><dt data-i18n="calc.t1">You could save</dt><dd id="calc-save"></dd><dd id="calc-save-n"></dd></div>
+            <div><dt data-i18n="calc.t2">Typical market price</dt><dd id="calc-price"></dd><dd id="calc-price-n"></dd></div>
+            <div id="calc-pay-box"><dt data-i18n="calc.t3">Pays for itself in</dt><dd id="calc-pay"></dd><dd id="calc-pay-n"></dd></div>
+            <div><dt data-i18n="calc.t4">Your roof needs</dt><dd id="calc-roof"></dd><dd id="calc-roof-n"></dd></div>
+            <div><dt data-i18n="calc.t5">Your panels make</dt><dd id="calc-made"></dd><dd id="calc-made-n"></dd></div>
+            <div><dt data-i18n="calc.t6">Cleaner air</dt><dd id="calc-co2"></dd><dd id="calc-co2-n"></dd></div>
+          </dl>
+          <div class="calc-size calc-quoted">
+            <label for="calc-quote"><span data-i18n="calc.quote">Already have a price? Type it to use it here (₹)</span></label>
+            <input id="calc-quote" class="calc-box" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="1,80,000">
+          </div>
+          <div class="calc-money" id="calc-money">
+            <div class="calc-panel">
+              <h3 data-i18n="calc.lifeh">Your money over 25 years</h3>
+              <p class="calc-say2" id="calc-life" aria-live="polite"></p>
+              <div class="calc-chart" id="calc-chart" tabindex="0" role="group" aria-label="Rupees ahead or behind at the end of each year, 1 to 25. Use the left and right arrow keys."></div>
+              <div class="calc-axis" aria-hidden="true"><span data-i18n="calc.y1">Year 1</span><span data-i18n="calc.y25">Year 25</span></div>
+              <p class="calc-tip" id="calc-life-note"></p>
+              <div class="calc-size">
+                <label for="calc-rise"><span data-i18n="calc.rise">If electricity rates rise each year by</span> <output id="calc-rise-out" for="calc-rise"></output></label>
+                <input id="calc-rise" type="range" min="0" max="6" step="1" value="0">
+              </div>
+            </div>
+            <div class="calc-panel">
+              <h3 data-i18n="calc.loanh">If you take a loan</h3>
+              <p class="calc-emi" id="calc-emi"></p>
+              <p class="calc-tip" id="calc-loan" aria-live="polite"></p>
+              <div class="calc-size">
+                <label for="calc-down"><span data-i18n="calc.down">You pay at the start</span> <output id="calc-down-out" for="calc-down"></output></label>
+                <input id="calc-down" type="range" min="0" max="50" step="5" value="20">
+                <label for="calc-rate"><span data-i18n="calc.rate">Interest rate a year</span> <output id="calc-rate-out" for="calc-rate"></output></label>
+                <input id="calc-rate" type="range" min="5" max="18" step="0.25" value="10">
+                <label for="calc-years"><span data-i18n="calc.years">Loan length</span> <output id="calc-years-out" for="calc-years"></output></label>
+                <input id="calc-years" type="range" min="1" max="10" step="1" value="7">
+              </div>
+              <p class="calc-tip" data-i18n="calc.loann">Lumo does not lend money. Set the rate your bank offers you.</p>
+            </div>
+          </div>
+        </div>
+        <div class="calc-go">
+          <a class="btn btn-rust" id="calc-wa" href="https://wa.me/919867261632?text=ROOF.%20My%20area%20is%20___.%20I%20own%20a%20home%20%2F%20I%27m%20in%20a%20society." target="_blank" rel="noopener"><span data-i18n="calc.wa">Send this with my bill on WhatsApp</span> <span class="arr">&rarr;</span></a>
+          <a class="btn btn-line js-quote" href="#quote" data-i18n="q.btn">Get a free quotation</a>
         </div>
       </form>
-      <p class="fine" id="calc-basis"></p>
+      <!-- PROPOSAL and SURVEY REQUEST (plan.js). They appear once the calculator has a result. -->
+      <div class="plan" id="plan" hidden>
+        <div class="plan-text">
+          <h3 data-i18n="plan.h">Take it with you as a proposal</h3>
+          <p data-i18n="plan.p">One page with your size, savings, cost and payback, to keep or show your family. It is made on your device and nothing is sent to us.</p>
+          <label for="plan-name"><span data-i18n="plan.name">Name to print on it (optional)</span><input id="plan-name" autocomplete="name" maxlength="40"></label>
+          <div class="ctas"><button class="btn btn-rust" type="button" id="plan-pdf" data-i18n="plan.pdf">Download PDF</button><a class="btn btn-line" id="plan-share" href="#plan" target="_blank" rel="noopener" data-i18n="plan.share">Share</a></div>
+          <p class="calc-tip" id="plan-msg" role="status"></p>
+        </div>
+        <canvas id="plan-page" width="1240" height="1754" role="img" aria-label="Preview of your one-page solar proposal"></canvas>
+      </div>
+
+      <!-- Netlify Form "survey": each request is emailed like the other forms -->
+      <form class="survey" id="survey" name="survey" method="POST" data-netlify="true" netlify-honeypot="company-website" novalidate hidden>
+        <input type="hidden" name="form-name" value="survey">
+        <p hidden><label>Leave this empty <input name="company-website"></label></p>
+        <input type="hidden" name="preferred_date"><input type="hidden" name="system_kw"><input type="hidden" name="monthly_units"><input type="hidden" name="city"><input type="hidden" name="electricity_company">
+        <div class="survey-text">
+          <h3 data-i18n="sv.h">Ask for a free home survey</h3>
+          <p id="survey-where"></p>
+        </div>
+        <fieldset><legend data-i18n="sv.day">Choose a day</legend><div class="survey-days" id="survey-days"></div></fieldset>
+        <fieldset><legend data-i18n="sv.time">Choose a time</legend><div class="survey-times">
+          <label><input type="radio" name="preferred_time" value="Morning (9am to 12pm)"><span data-i18n="sv.t1">Morning, 9 to 12</span></label>
+          <label><input type="radio" name="preferred_time" value="Afternoon (12pm to 3pm)"><span data-i18n="sv.t2">Afternoon, 12 to 3</span></label>
+          <label><input type="radio" name="preferred_time" value="Evening (3pm to 6pm)"><span data-i18n="sv.t3">Evening, 3 to 6</span></label>
+        </div></fieldset>
+        <div class="row">
+          <label for="survey-name"><span data-i18n="f.name">Your name</span><input id="survey-name" name="name" autocomplete="name" required></label>
+          <label for="survey-phone"><span data-i18n="f.phone">Phone number</span><input id="survey-phone" name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label for="survey-address"><span data-i18n="sv.addr">Building, street and area</span><input id="survey-address" name="address" autocomplete="street-address" required></label>
+        <p class="q-err" id="survey-err" role="alert" hidden></p>
+        <button class="btn btn-rust" type="submit"><span data-i18n="sv.send">Request this time</span> <span class="arr">&rarr;</span></button>
+        <p class="calc-tip" data-i18n="sv.note">We call within 4 hours to confirm the time, Monday to Friday 8am to 9pm, and Saturday and Sunday 8am to 10pm. Your calculator result is sent with the request.</p>
+      </form>
+      <div class="survey survey-done" id="survey-done" role="status" tabindex="-1" hidden><h3 data-i18n="sv.doneh">Thank you! We have your request.</h3><p id="survey-donep"></p></div>
+
+      <details class="calc-how">
+        <summary data-i18n="calc.how">How we work this out</summary>
+        <ul>
+          <li data-i18n="calc.h1">Size: over a year, 1 kW of panels in Maharashtra makes about 120 units a month on average, more in summer and less in the monsoon. So we divide your monthly units by 120.</li>
+          <li data-i18n="calc.h2b">Units made in each city: PVGIS, the European Commission's free solar calculator, for an unshaded, south-facing roof.</li>
+          <li data-i18n="calc.h3">Bills: home rates for April 2026 to March 2027 set by the state regulator, MERC, for a single-phase connection, with 16% electricity duty. The monthly fuel adjustment charge and the small tax on sale are left out, so your real bill can be a little higher.</li>
+          <li data-i18n="calc.h4">Savings: we assume net metering, where extra units from sunny months are set against later months in the same year. Rates and rules can change.</li>
+          <li data-i18n="calc.h5">Price: ₹50,000 to ₹75,000 per kW, from published price guides for Maharashtra in December 2026. It is not Lumo's price, and no subsidy is included.</li>
+          <li data-i18n="calc.h7">25 years and payback: panels make 0.7% less each year. We take off ₹1,500 per kW a year for cleaning and service, and one new inverter in year 12 (₹25,000 for 1 kW, up to ₹90,000 for 10 kW). Rates stay the same unless you move the slider.</li>
+          <li data-i18n="calc.h8">Loan: equal monthly payments on the price above, without bank fees. The 10% starting rate is only an example.</li>
+          <li data-i18n="calc.h9">CO₂: 0.675 kg for each unit, the average for India's grid in 2025-26 from the Central Electricity Authority.</li>
+          <li data-i18n="calc.h6">Roof: about 55 sq ft for each 550 W panel, including gaps. This is a first estimate. Shade, direction and roof space can change it, so we confirm everything on a site visit.</li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -647,6 +778,7 @@ if (doc.classList.contains('film-live')) {
   if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
 }
 </script>
+<script src="plan.js"></script>
 <script src="calc.js"></script>
 <script src="quote.js"></script>
 </body>
